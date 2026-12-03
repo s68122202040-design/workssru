@@ -1,0 +1,14 @@
+{
+  "name": "student-work-grader",
+  "version": "1.0.0",
+  "description": "คลังแสดงตัวอย่างงานนักเรียน เชื่อมต่อ Google Drive",
+  "type": "module",
+  "main": "server.js",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  }
+}

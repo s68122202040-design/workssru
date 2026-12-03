@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>คลังงานนักเรียน</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Top Header -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2" />
+            <circle cx="8.5" cy="8.5" r="1.6" />
+            <polyline points="21 15 16 10 5 21" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>คลังงานนักเรียน</h1>
+          <div class="brand-meta">
+            <span id="driveFolderBadge" class="folder-pill">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
+              </svg>
+              <span id="folderNameText">กำลังเชื่อมต่อ Google Drive...</span>
+            </span>
+            <a id="driveFolderLink" href="https://drive.google.com/drive/folders/1kZXnEXIgI4vCAfKT8RimgxiHAu4BZN_9" target="_blank" rel="noopener noreferrer" class="drive-link">
+              เปิดโฟลเดอร์ Drive ↗
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span id="lastSyncedText" class="sync-time" aria-live="polite"></span>
+        <button id="refreshBtn" type="button" class="btn btn-primary">
+          <svg id="refreshIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="23 4 23 10 17 10" />
+            <polyline points="1 20 1 14 7 14" />
+            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" />
+          </svg>
+          <span>รีเฟรช</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Filters & Search -->
+    <section class="toolbar" aria-label="ค้นหาและกรองรายการงาน">
+      <div class="filter-controls">
+        <div class="search-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+          <input id="searchInput" type="search" placeholder="ค้นหาชื่อไฟล์ ผู้ส่ง หรือชื่อโฟลเดอร์..." autocomplete="off" />
+        </div>
+
+        <select id="folderFilter" aria-label="เลือกโฟลเดอร์">
+          <option value="all">ทุกโฟลเดอร์</option>
+        </select>
+
+        <select id="typeFilter" aria-label="เลือกประเภทไฟล์">
+          <option value="all">ทุกประเภทไฟล์</option>
+          <option value="pdf">PDF</option>
+          <option value="word">Word</option>
+          <option value="gdoc">Google Docs</option>
+          <option value="image">รูปภาพ</option>
+          <option value="other">ไฟล์อื่นๆ</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Error Banner -->
+    <div id="errorBanner" class="error-banner hidden" role="alert">
+      <div class="error-text">
+        <strong>ไม่สามารถเชื่อมต่อ Google Drive ได้:</strong>
+        <span id="errorMessage"></span>
+      </div>
+      <button id="retryBtn" type="button" class="btn btn-outline-sm">ลองอีกครั้ง</button>
+    </div>
+
+    <!-- File Gallery -->
+    <section class="gallery-card" aria-label="รายการไฟล์งาน">
+      <div class="list-header">
+        <span id="resultSummary">กำลังโหลดรายการไฟล์...</span>
+      </div>
+
+      <div id="loadingState" class="state-box">
+        <div class="spinner"></div>
+        <p>กำลังดึงรายการไฟล์งานจาก Google Drive...</p>
+      </div>
+
+      <div id="emptyState" class="state-box hidden">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z" />
+          <polyline points="13 2 13 9 20 9" />
+        </svg>
+        <p class="empty-title">ไม่พบไฟล์งานที่ตรงกับเงื่อนไข</p>
+        <p class="empty-sub">ลองเปลี่ยนคำค้นหาหรือตัวกรองดูอีกครั้ง</p>
+      </div>
+
+      <div id="fileGrid" class="file-grid"></div>
+    </section>
+  </main>
+
+  <!-- Preview Modal -->
+  <div id="previewModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalFileName">
+    <div class="modal-shell">
+      <header class="modal-header">
+        <div class="modal-title-group">
+          <button id="closeModalBtn" type="button" class="btn btn-ghost btn-back">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+            <span>กลับรายการ</span>
+          </button>
+          <div class="modal-file-meta">
+            <div class="modal-title-row">
+              <h2 id="modalFileName">ชื่อไฟล์</h2>
+              <span id="modalTypeBadge" class="type-badge">PDF</span>
+            </div>
+            <p class="modal-folder-path">
+              <span id="modalSender" class="sender-chip hidden"></span>
+              <span id="modalFolderPath"></span>
+            </p>
+          </div>
+        </div>
+
+        <div class="modal-nav-actions">
+          <div class="nav-pair">
+            <button id="prevFileBtn" type="button" class="btn btn-outline-sm" title="งานก่อนหน้า">‹ ก่อนหน้า</button>
+            <button id="nextFileBtn" type="button" class="btn btn-outline-sm" title="งานถัดไป">ถัดไป ›</button>
+          </div>
+          <a id="openOriginalBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-sky">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+              <polyline points="15 3 21 3 21 9" />
+              <line x1="10" y1="14" x2="21" y2="3" />
+            </svg>
+            <span>เปิดไฟล์ต้นฉบับ</span>
+          </a>
+        </div>
+      </header>
+
+      <div class="modal-body">
+        <div class="preview-toolbar">
+          <span class="preview-title">ตัวอย่างไฟล์งาน</span>
+          <div class="preview-actions">
+            <button id="toggleDrivePreviewBtn" type="button" class="btn-link hidden">สลับมุมมอง Google Drive</button>
+            <a id="previewOpenLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-link preview-open-link">เปิดใน Drive ↗</a>
+          </div>
+        </div>
+        <div id="previewContainer" class="preview-stage">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
