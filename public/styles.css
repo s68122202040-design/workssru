@@ -1335,3 +1335,158 @@ select,
 
 .unknown-list li:last-child { border-bottom: none; }
 
+
+
+/* ---- Footer ---- */
+.site-footer {
+  margin-top: 28px;
+  padding: 18px 0 24px;
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.site-footer a { color: var(--blue); }
+.site-footer a:hover { color: var(--blue-hover); }
+
+
+
+.site-footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ig-link { display: inline-flex; line-height: 0; }
+
+.ig-icon {
+  border-radius: 6px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ig-link:hover .ig-icon {
+  transform: scale(1.12);
+  box-shadow: 0 2px 8px rgba(214, 36, 159, 0.35);
+}
+
+
+/* ---- Footer (pretty) ---- */
+.site-footer {
+  margin-top: 36px;
+  padding: 22px 0 30px;
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  text-align: center;
+  background: linear-gradient(180deg, rgba(239, 246, 255, 0) 0%, var(--blue-soft) 100%);
+}
+
+.site-footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.site-footer-name { display: inline-flex; align-items: center; gap: 8px; }
+.site-footer-name strong { color: var(--navy); font-weight: 700; }
+
+.site-footer-emoji {
+  color: var(--sky);
+  font-size: 0.95rem;
+  animation: footer-sparkle 2.4s ease-in-out infinite;
+}
+
+@keyframes footer-sparkle {
+  0%, 100% { opacity: 0.5; transform: scale(0.9) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.15) rotate(12deg); }
+}
+
+.site-footer .ig-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px 7px 9px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--navy);
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.site-footer .ig-link:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-strong);
+  color: var(--navy);
+}
+
+.site-footer .ig-link:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+.ig-icon {
+  border-radius: 6px;
+  transition: transform 0.2s ease;
+}
+
+.ig-link:hover .ig-icon { transform: scale(1.12) rotate(-5deg); }
+
+.ig-handle { letter-spacing: 0.01em; }
+
+@media (prefers-reduced-motion: reduce) {
+  .site-footer-emoji { animation: none; }
+  .site-footer .ig-link:hover { transform: none; }
+  .ig-link:hover .ig-icon { transform: none; }
+}
+
+
+/* ---- YouTube social link ---- */
+.site-footer .social-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* เนเธซเน pill IG + YT เนเธเนเธชเนเธ•เธฅเนเธฃเนเธงเธกเธเธฑเธ */
+.site-footer .social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px 7px 9px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--navy);
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.site-footer .social-link:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-strong);
+  color: var(--navy);
+}
+
+.site-footer .social-link:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+/* เนเธญเธเธญเธ YouTube เนเธ”เธเธ•เธฒเธกเนเธเธฃเธเธ”เน เธขเธเน€เธงเนเธเธ•เธฑเธง icon เธ—เธตเนเน€เธเนเธ SVG เธญเธขเธนเนเนเธฅเนเธง */
+.social-icon { border-radius: 6px; transition: transform 0.2s ease; }
+.social-link:hover .social-icon { transform: scale(1.12) rotate(-5deg); }
+.yt-handle { letter-spacing: 0.01em; }
+
+@media (prefers-reduced-motion: reduce) {
+  .site-footer .social-link:hover { transform: none; }
+  .social-link:hover .social-icon { transform: none; }
+}
+
