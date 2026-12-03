@@ -2,6 +2,11 @@ import http from 'node:http';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { getDriveFiles, DEFAULT_FOLDER_ID } from './src/driveService.js';
+import {
+  buildSubmissionReport,
+  loadStudentRoster,
+  loadAssignmentRoster,
+} from './src/submissionService.js';
 
 const PORT = Number(process.env.PORT || 3000);
 const PUBLIC_DIR = path.resolve('public');
@@ -70,6 +75,28 @@ const server = http.createServer(async (req, res) => {
         forceRefresh,
       });
       sendJson(res, 200, data);
+      return;
+    }
+
+    // ระบบเช็คส่งงาน: แต่ละคนส่งงานชิ้นไหนบ้าง (matrix คน × งานชิ้น)
+    if (pathname === '/api/submissions' && req.method === 'GET') {
+      const forceRefresh = searchParams.get('refresh') === '1';
+      const data = await getDriveFiles({
+        folderId: DEFAULT_FOLDER_ID,
+        forceRefresh,
+      });
+      const [roster, assignments] = await Promise.all([loadStudentRoster(), loadAssignmentRoster()]);
+      const report = buildSubmissionReport({
+        files: data.files || [],
+        folders: data.folders || [],
+        roster,
+        assignments,
+        folderName: data.folderName || '',
+        folderUrl: data.folderUrl || '',
+        syncedAt: data.syncedAt || null,
+        fromCache: Boolean(data.fromCache),
+      });
+      sendJson(res, 200, report);
       return;
     }
 

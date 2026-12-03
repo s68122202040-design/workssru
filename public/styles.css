@@ -893,6 +893,91 @@ select,
   color: var(--text-muted);
 }
 
+/* Student Check-in Page */
+.student-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+  padding: 12px;
+}
+
+.student-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 20px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: border-color 0.16s ease, background 0.16s ease;
+  cursor: pointer;
+}
+
+.student-card:hover {
+  border-color: var(--sky);
+  background: var(--surface-soft);
+}
+
+.student-card.checked {
+  border-color: var(--blue);
+  background: var(--blue-soft);
+}
+
+.student-card.checked .student-name {
+  color: var(--navy);
+}
+
+.student-card:focus-visible {
+  outline: 3px solid rgba(14, 165, 233, 0.35);
+  outline-offset: 2px;
+}
+
+.student-id {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  min-width: 80px;
+  font-family: 'Noto Sans Thai', sans-serif;
+}
+
+.student-name {
+  flex: 1;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.check-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.check-symbol {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+/* Student file info badge */
+.student-file-info {
+  margin-left: 12px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.student-file-info svg {
+  color: var(--sky);
+  flex-shrink: 0;
+}
+
 /* Toast */
 .toast {
   position: fixed;
@@ -1060,3 +1145,193 @@ select,
     color: var(--text-soft);
   }
 }
+
+/* ---- เน€เธเนเธเธชเนเธเธเธฒเธ (checkin) ---- */
+.muted { color: var(--text-muted); }
+.text-muted { color: var(--text-muted); }
+.ml-4 { margin-left: 0.4rem; }
+
+.summary-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin: 14px 0;
+}
+
+.summary-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  padding: 14px 16px;
+}
+
+.summary-card .summary-value {
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--navy);
+}
+
+.summary-card .summary-label {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.summary-card.card-accent .summary-value { color: var(--blue); }
+.summary-card.card-green .summary-value { color: #15803d; }
+.summary-card.card-amber .summary-value { color: #b45309; }
+.summary-card.card-red .summary-value { color: #b91c1c; }
+
+.matrix-wrap {
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.matrix {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.86rem;
+  min-width: 720px;
+}
+
+.matrix th,
+.matrix td {
+  border: 1px solid var(--border);
+  padding: 8px 10px;
+  vertical-align: top;
+  text-align: left;
+}
+
+.matrix thead th {
+  background: var(--surface-soft);
+  color: var(--navy);
+  font-weight: 600;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  white-space: nowrap;
+}
+
+.matrix td.col-id,
+.matrix th.col-id { white-space: nowrap; color: var(--text-muted); }
+.matrix td.col-name .student-name { font-weight: 600; }
+.matrix .col-count { white-space: nowrap; }
+.matrix .col-status { white-space: nowrap; }
+.matrix td.col-assign { min-width: 150px; }
+
+.matrix tr.row-none { background: #fff7f7; }
+.matrix tr.row-partial { background: #fffbeb; }
+.matrix tr.row-complete { background: #f6fef9; }
+
+.cell-missing { text-align: center; color: var(--text-soft); }
+.cell-missing .cell-x { font-size: 1rem; }
+.cell-submitted { background: rgba(21, 128, 61, 0.04); }
+
+.cell-check {
+  display: inline-block;
+  background: #dcfce7;
+  color: #15803d;
+  border-radius: 999px;
+  padding: 1px 8px;
+  font-weight: 700;
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+.cell-files {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  max-height: 120px;
+  overflow-y: auto;
+}
+
+.cell-files li { margin: 2px 0; word-break: break-word; }
+.cell-files a { color: var(--blue); }
+.cell-files .file-meta { color: var(--text-soft); }
+
+.status-chip {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.status-complete { background: #dcfce7; color: #15803d; }
+.status-partial { background: #fef3c7; color: #b45309; }
+.status-none { background: #fee2e2; color: #b91c1c; }
+
+.chip {
+  display: inline-block;
+  background: var(--blue-soft);
+  color: var(--navy);
+  border-radius: 999px;
+  padding: 1px 8px;
+  font-size: 0.75rem;
+  margin: 1px 2px;
+  word-break: break-word;
+}
+
+.chip-missing { background: #fee2e2; color: #b91c1c; }
+
+.badge-roster {
+  display: inline-block;
+  background: var(--sky-soft);
+  color: var(--sky);
+  border-radius: 999px;
+  padding: 0 7px;
+  font-size: 0.7rem;
+  margin-left: 6px;
+  font-weight: 600;
+}
+
+.assignment-summary { padding: 10px 18px 16px; }
+
+.assign-row {
+  display: grid;
+  grid-template-columns: minmax(120px, 1.2fr) 2fr minmax(150px, auto);
+  gap: 12px;
+  align-items: center;
+  padding: 7px 0;
+  border-bottom: 1px dashed var(--border);
+  font-size: 0.86rem;
+}
+
+.assign-row:last-child { border-bottom: none; }
+.assign-name { font-weight: 600; color: var(--navy); word-break: break-word; }
+.assign-stats { color: var(--text-muted); white-space: nowrap; text-align: right; }
+
+.assign-bar {
+  height: 8px;
+  background: var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.assign-bar-fill {
+  height: 100%;
+  background: var(--blue);
+  border-radius: 999px;
+}
+
+.unknown-list {
+  list-style: none;
+  margin: 0;
+  padding: 10px 18px 16px;
+  font-size: 0.85rem;
+}
+
+.unknown-list li {
+  padding: 5px 0;
+  border-bottom: 1px dashed var(--border);
+  word-break: break-word;
+}
+
+.unknown-list li:last-child { border-bottom: none; }
+
