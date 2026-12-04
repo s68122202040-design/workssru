@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="คลังงานนักเรียน">
   <defs>
     <linearGradient id="logo-tile" x1="4" y1="0" x2="60" y2="64" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#3b82f6" />
-      <stop offset="0.52" stop-color="#2563eb" />
-      <stop offset="1" stop-color="#0ea5e9" />
+      <stop offset="0" stop-color="#6366f1" />
+      <stop offset="0.52" stop-color="#4f46e5" />
+      <stop offset="1" stop-color="#0d9488" />
     </linearGradient>
     <radialGradient id="logo-sheen" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse"
       gradientTransform="translate(16 6) rotate(46) scale(46)">

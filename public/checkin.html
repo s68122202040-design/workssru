@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>เช็คส่งงาน — แต่ละคนส่งงานชิ้นไหนบ้าง</title>
   <link rel="icon" type="image/svg+xml" href="/logo.svg" />
-  <meta name="theme-color" content="#2563eb" />
+  <meta name="theme-color" content="#4f46e5" />
   <script>
     // กำหนดธีมก่อนวาดหน้า เพื่อไม่ให้กระพริบขาว/ดำ
     (function () {
@@ -88,11 +88,32 @@
       <button id="retryBtn" type="button" class="btn btn-outline-sm">ลองอีกครั้ง</button>
     </div>
 
+    <!-- Hero -->
+    <section class="hero" aria-label="ภาพรวมการส่งงาน">
+      <div class="hero-copy">
+        <span class="hero-eyebrow">ภาพรวมการส่งงาน</span>
+        <h2 class="hero-title" id="heroTitle">กำลังเชื่อมต่อ Google Drive...</h2>
+        <p class="hero-sub" id="heroSub">สรุปว่าแต่ละคนส่งงานชิ้นไหนบ้าง</p>
+      </div>
+      <div class="hero-progress">
+        <div class="ring-wrap">
+          <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="ring-track" cx="60" cy="60" r="52" />
+            <circle class="ring-fill" id="heroRingFill" cx="60" cy="60" r="52" />
+          </svg>
+          <div class="ring-center">
+            <strong id="heroPct">0%</strong>
+            <span id="heroPairs">0 / 0</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Summary Cards -->
     <section class="summary-cards" aria-label="สรุปผลการตรวจส่งงาน" id="summaryCards"></section>
 
     <!-- Controls -->
-    <section class="toolbar" aria-label="ตัวกรองและการค้นหา">
+    <section class="toolbar toolbar-checkin" aria-label="ตัวกรองและการค้นหา">
       <div class="filter-controls">
         <div class="search-box">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -102,12 +123,12 @@
           <input id="searchInput" type="search" placeholder="ค้นหารหัสหรือชื่อนักเรียน..." autocomplete="off" />
         </div>
 
-        <select id="statusFilter" aria-label="กรองสถานะ">
-          <option value="all">ทุกสถานะ</option>
-          <option value="complete">ส่งครบ</option>
-          <option value="partial">ส่งบางชิ้น</option>
-          <option value="none">ยังไม่ส่ง</option>
-        </select>
+        <div id="statusFilter" class="segmented" role="group" aria-label="กรองสถานะ">
+          <button type="button" class="seg-btn is-active" data-status="all" aria-pressed="true">ทุกสถานะ</button>
+          <button type="button" class="seg-btn" data-status="complete" aria-pressed="false"><span class="seg-dot" aria-hidden="true"></span>ส่งครบ</button>
+          <button type="button" class="seg-btn" data-status="partial" aria-pressed="false"><span class="seg-dot" aria-hidden="true"></span>ส่งบางชิ้น</button>
+          <button type="button" class="seg-btn" data-status="none" aria-pressed="false"><span class="seg-dot" aria-hidden="true"></span>ยังไม่ส่ง</button>
+        </div>
 
         <select id="assignmentFilter" aria-label="เลือกงานชิ้น">
           <option value="all">ทุกงานชิ้น</option>
@@ -133,6 +154,9 @@
         </svg>
         <p class="empty-title">ไม่พบข้อมูลที่ตรงกับเงื่อนไข</p>
         <p class="empty-sub">ลองเปลี่ยนคำค้นหาหรือตัวกรองดูอีกครั้ง</p>
+        <div class="state-actions">
+          <button id="clearFiltersBtn" type="button" class="btn btn-outline-sm">ล้างตัวกรองทั้งหมด</button>
+        </div>
       </div>
 
       <div id="matrixWrap" class="matrix-wrap hidden">
@@ -191,6 +215,11 @@
       errorBanner: document.getElementById('errorBanner'),
       errorMessage: document.getElementById('errorMessage'),
       retryBtn: document.getElementById('retryBtn'),
+      heroTitle: document.getElementById('heroTitle'),
+      heroSub: document.getElementById('heroSub'),
+      heroPct: document.getElementById('heroPct'),
+      heroPairs: document.getElementById('heroPairs'),
+      heroRingFill: document.getElementById('heroRingFill'),
       summaryCards: document.getElementById('summaryCards'),
       searchInput: document.getElementById('searchInput'),
       statusFilter: document.getElementById('statusFilter'),
@@ -200,6 +229,7 @@
       totalSummary: document.getElementById('totalSummary'),
       matrixSkeleton: document.getElementById('matrixSkeleton'),
       emptyState: document.getElementById('emptyState'),
+      clearFiltersBtn: document.getElementById('clearFiltersBtn'),
       matrixWrap: document.getElementById('matrixWrap'),
       matrixTable: document.getElementById('matrixTable'),
       assignmentSummary: document.getElementById('assignmentSummary'),
@@ -264,13 +294,63 @@
       });
     }
 
-    // ---- Summary cards ----
+    // ---- Hero + summary cards ----
+    const RING_CIRCUMFERENCE = 326.73;
+    let pctAnimation = null;
+
+    function reduceMotion() {
+      return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    }
+
+    // นับตัวเลขเปอร์เซ็นต์ขึ้นแบบนุ่ม ๆ (ข้ามทันทีถ้าผู้ใช้ปิดอนิเมชัน)
+    function animatePercent(target) {
+      const node = el.heroPct;
+      if (!node) return;
+      const from = Number(node.dataset.value || 0);
+      if (reduceMotion()) {
+        node.textContent = `${target}%`;
+        node.dataset.value = String(target);
+        return;
+      }
+      if (pctAnimation) cancelAnimationFrame(pctAnimation);
+      const start = performance.now();
+      const duration = 650;
+      const tick = (now) => {
+        const t = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - t, 3);
+        node.textContent = `${Math.round(from + (target - from) * eased)}%`;
+        if (t < 1) {
+          pctAnimation = requestAnimationFrame(tick);
+        } else {
+          node.dataset.value = String(target);
+        }
+      };
+      pctAnimation = requestAnimationFrame(tick);
+    }
+
+    function setHeroRing(pct, submitted, total) {
+      const clamped = Math.max(0, Math.min(100, pct));
+      if (el.heroRingFill) {
+        el.heroRingFill.style.strokeDashoffset = String(RING_CIRCUMFERENCE * (1 - clamped / 100));
+      }
+      animatePercent(clamped);
+      if (el.heroPairs) el.heroPairs.textContent = `${submitted} / ${total}`;
+    }
+
     function renderSummary() {
       const s = state.report?.summary;
       if (!s) { el.summaryCards.innerHTML = ''; return; }
 
       const pct = s.totalPairs > 0 ? Math.round((s.submittedPairs / s.totalPairs) * 100) : 0;
       const missingPairs = Math.max(0, s.totalPairs - s.submittedPairs);
+
+      if (el.heroTitle) el.heroTitle.textContent = state.report?.folderName || 'Google Drive';
+      if (el.heroSub) {
+        el.heroSub.textContent = `${s.assignmentCount} งานชิ้น · ${s.studentCount} คน · ${
+          missingPairs > 0 ? `ยังขาดอีก ${missingPairs} ชิ้น` : 'ส่งครบทุกชิ้นแล้ว'
+        }`;
+      }
+      setHeroRing(pct, s.submittedPairs, s.totalPairs);
 
       const cards = [
         { label: 'นักเรียนทั้งหมด', value: `${s.studentCount} คน`, icon: 'people' },
@@ -284,17 +364,7 @@
         cards.push({ label: 'ระบุผู้ส่งไม่ได้', value: `${s.unknownSenderFileCount} ไฟล์`, icon: 'alert', cls: 'card-amber' });
       }
 
-      const hero = `
-        <div class="summary-card is-hero card-accent">
-          <div class="summary-ring" style="--pct:${pct}"><span>${pct}%</span></div>
-          <div class="summary-copy">
-            <div class="summary-value">${s.submittedPairs} / ${s.totalPairs}</div>
-            <div class="summary-label">ส่งงานแล้ว (ชิ้น / คน)</div>
-            <div class="summary-sub">${missingPairs > 0 ? `ยังขาดอีก ${missingPairs} ชิ้น` : 'ส่งครบทุกชิ้นแล้ว'}</div>
-          </div>
-        </div>`;
-
-      el.summaryCards.innerHTML = hero + cards.map(c => `
+      el.summaryCards.innerHTML = cards.map(c => `
         <div class="summary-card ${c.cls || ''}">
           <span class="summary-icon" aria-hidden="true">${CARD_ICONS[c.icon] || ''}</span>
           <div class="summary-value">${escapeHtml(c.value)}</div>
@@ -389,7 +459,10 @@
               </div>
             </td>
             <td class="col-status"><span class="status-chip status-${s.status}">${STATUS_ICONS[s.status]} ${STATUS_LABELS[s.status]}</span></td>
-            <td class="col-count"><strong>${s.submittedCount}</strong>/${totalAssignments}</td>
+            <td class="col-count">
+              <strong>${s.submittedCount}</strong>/${totalAssignments}
+              ${s.submittedCount > 0 ? `<div class="mini-bar" aria-hidden="true"><span style="width:${totalAssignments > 0 ? Math.round((s.submittedCount / totalAssignments) * 100) : 0}%"></span></div>` : ''}
+            </td>
             ${assignments.map(a => cellHtml(s.submissions[a], a)).join('')}
             <td class="col-missing">${missingHtml}</td>
           </tr>`;
@@ -472,7 +545,7 @@
     }
 
     function showSkeletons() {
-      el.summaryCards.innerHTML = Array.from({ length: 5 }, () => `
+      el.summaryCards.innerHTML = Array.from({ length: 6 }, () => `
         <div class="summary-card">
           <span class="skeleton skeleton-line" style="width:30px;height:30px;border-radius:9px"></span>
           <span class="skeleton skeleton-line" style="width:58%;height:18px;margin-top:8px"></span>
@@ -545,12 +618,38 @@
     }
 
     // ---- Events ----
+    const statusButtons = el.statusFilter
+      ? Array.from(el.statusFilter.querySelectorAll('.seg-btn'))
+      : [];
+
+    function setStatusFilter(status) {
+      state.status = status;
+      statusButtons.forEach(btn => {
+        const on = btn.dataset.status === status;
+        btn.classList.toggle('is-active', on);
+        btn.setAttribute('aria-pressed', String(on));
+      });
+      renderMatrix();
+    }
+
     el.refreshBtn.addEventListener('click', () => loadReport({ refresh: true }));
     el.retryBtn.addEventListener('click', () => loadReport({ refresh: true }));
     el.searchInput.addEventListener('input', e => { state.search = e.target.value; renderMatrix(); });
-    el.statusFilter.addEventListener('change', e => { state.status = e.target.value; renderMatrix(); });
+    statusButtons.forEach(btn => {
+      btn.addEventListener('click', () => setStatusFilter(btn.dataset.status));
+    });
     el.assignmentFilter.addEventListener('change', e => { state.assignment = e.target.value; renderMatrix(); });
     el.exportBtn.addEventListener('click', exportCsv);
+
+    if (el.clearFiltersBtn) {
+      el.clearFiltersBtn.addEventListener('click', () => {
+        state.search = '';
+        state.assignment = 'all';
+        el.searchInput.value = '';
+        el.assignmentFilter.value = 'all';
+        setStatusFilter('all');
+      });
+    }
 
     // Boot
     loadReport({ refresh: false });

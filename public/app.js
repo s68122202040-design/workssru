@@ -23,6 +23,7 @@ const state = {
   activeFileId: null,
   forceDriveIframe: false,
   isRefreshing: false,
+  hasAnimatedGrid: false,
 };
 
 const el = {
@@ -31,6 +32,11 @@ const el = {
   lastSyncedText: document.getElementById('lastSyncedText'),
   refreshBtn: document.getElementById('refreshBtn'),
   refreshIcon: document.getElementById('refreshIcon'),
+
+  heroTitle: document.getElementById('heroTitle'),
+  heroFileCount: document.getElementById('heroFileCount'),
+  heroFolderCount: document.getElementById('heroFolderCount'),
+  heroUpdated: document.getElementById('heroUpdated'),
 
   searchInput: document.getElementById('searchInput'),
   folderFilter: document.getElementById('folderFilter'),
@@ -42,6 +48,7 @@ const el = {
 
   resultSummary: document.getElementById('resultSummary'),
   emptyState: document.getElementById('emptyState'),
+  clearFiltersBtn: document.getElementById('clearFiltersBtn'),
   fileGrid: document.getElementById('fileGrid'),
 
   previewModal: document.getElementById('previewModal'),
@@ -217,7 +224,8 @@ function renderFolderOptions() {
 }
 
 function getCardThumbnail(file) {
-  if (file.category === 'archive') return '';
+  // ไฟล์ข้อความ/บีบอัดมักได้ภาพตัวอย่างเป็นพื้นขาวว่าง ๆ ใช้ไอคอนประเภทแทนจะอ่านง่ายกว่า
+  if (file.category === 'archive' || file.category === 'text' || file.category === 'other') return '';
   return `https://drive.google.com/thumbnail?id=${encodeURIComponent(file.id)}&sz=w600`;
 }
 
@@ -261,7 +269,7 @@ function hueFromKey(key) {
   return hue;
 }
 
-function fileCard(file) {
+function fileCard(file, index = 0) {
   const sender = getSender(file);
   const contextPath = getSenderContextPath(file, sender);
   const iconText = TYPE_LABELS[file.category] || 'FILE';
@@ -271,6 +279,7 @@ function fileCard(file) {
   return `
     <article
       class="file-card"
+      style="--i:${Math.min(index, 14)}"
       data-file-id="${escapeHtml(file.id)}"
       role="button"
       tabindex="0"
@@ -356,13 +365,28 @@ function renderFileList() {
   }
 
   el.emptyState.classList.add('hidden');
-  el.fileGrid.innerHTML = filtered.map(fileCard).join('');
+
+  // เล่นอนิเมชัน entrance เฉพาะครั้งแรกที่ได้ข้อมูล (ไม่กระพริบตอนค้นหา)
+  const animate = !state.hasAnimatedGrid;
+  if (animate) state.hasAnimatedGrid = true;
+
+  el.fileGrid.innerHTML = filtered.map((file, i) => fileCard(file, i)).join('');
+  if (animate) {
+    el.fileGrid.classList.add('is-animating');
+    setTimeout(() => el.fileGrid.classList.remove('is-animating'), 1000);
+  }
   bindThumbnailFallbacks();
 }
 
 function renderAll() {
   el.folderNameText.textContent = state.folderName;
   el.driveFolderLink.href = state.folderUrl;
+  if (el.heroTitle) el.heroTitle.textContent = state.folderName;
+  if (el.heroFileCount) el.heroFileCount.textContent = `${state.files.length} ไฟล์`;
+  if (el.heroFolderCount) el.heroFolderCount.textContent = `${state.folders.length} โฟลเดอร์`;
+  if (el.heroUpdated) {
+    el.heroUpdated.textContent = state.syncedAt ? formatThaiTime(state.syncedAt) : '—';
+  }
   if (state.syncedAt) {
     el.lastSyncedText.textContent = `อัปเดตล่าสุด ${formatThaiTime(state.syncedAt)}`;
   }
@@ -605,6 +629,18 @@ el.typeFilter.addEventListener('change', (e) => {
   state.typeFilter = e.target.value;
   renderFileList();
 });
+
+if (el.clearFiltersBtn) {
+  el.clearFiltersBtn.addEventListener('click', () => {
+    state.searchQuery = '';
+    state.folderFilter = 'all';
+    state.typeFilter = 'all';
+    el.searchInput.value = '';
+    el.folderFilter.value = 'all';
+    el.typeFilter.value = 'all';
+    renderFileList();
+  });
+}
 
 el.fileGrid.addEventListener('click', (e) => {
   if (e.target.closest('.open-file-btn')) return;

@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>คลังงานนักเรียน</title>
   <link rel="icon" type="image/svg+xml" href="/logo.svg" />
-  <link rel="mask-icon" href="/logo.svg" color="#2563eb" />
-  <meta name="theme-color" content="#2563eb" />
+  <link rel="mask-icon" href="/logo.svg" color="#4f46e5" />
+  <meta name="theme-color" content="#4f46e5" />
   <script>
     // กำหนดธีมก่อนวาดหน้า เพื่อไม่ให้กระพริบขาว/ดำ
     (function () {
@@ -82,6 +82,29 @@
   </header>
 
   <main class="container main-content">
+    <!-- Hero -->
+    <section class="hero" aria-label="ภาพรวมคลังงาน">
+      <div class="hero-copy">
+        <span class="hero-eyebrow">คลังงานนักเรียน</span>
+        <h2 class="hero-title" id="heroTitle">กำลังเชื่อมต่อ Google Drive...</h2>
+        <p class="hero-sub" id="heroSub">รวมไฟล์งานทั้งหมด พร้อมตัวอย่างและช่องค้นหา</p>
+      </div>
+      <dl class="hero-stats">
+        <div class="hero-stat">
+          <dt>ไฟล์ทั้งหมด</dt>
+          <dd id="heroFileCount">—</dd>
+        </div>
+        <div class="hero-stat">
+          <dt>โฟลเดอร์งาน</dt>
+          <dd id="heroFolderCount">—</dd>
+        </div>
+        <div class="hero-stat">
+          <dt>อัปเดตล่าสุด</dt>
+          <dd id="heroUpdated">—</dd>
+        </div>
+      </dl>
+    </section>
+
     <!-- Filters & Search -->
     <section class="toolbar" aria-label="ค้นหาและกรองรายการงาน">
       <div class="filter-controls">
@@ -130,6 +153,9 @@
         </svg>
         <p class="empty-title">ไม่พบไฟล์งานที่ตรงกับเงื่อนไข</p>
         <p class="empty-sub">ลองเปลี่ยนคำค้นหาหรือตัวกรองดูอีกครั้ง</p>
+        <div class="state-actions">
+          <button id="clearFiltersBtn" type="button" class="btn btn-outline-sm">ล้างตัวกรองทั้งหมด</button>
+        </div>
       </div>
 
       <div id="fileGrid" class="file-grid"></div>
