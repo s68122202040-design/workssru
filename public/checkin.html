@@ -28,7 +28,6 @@
         <div class="brand-text">
           <h1>เช็คส่งงาน</h1>
           <div class="brand-meta">
-            <a href="/" class="drive-link">← กลับหน้าคลังงาน</a>
             <span id="driveFolderBadge" class="folder-pill">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2 2V5a2 2 0 0 1 2 2h5l2 3h9a2 2 0 0 1 2 2z" />
@@ -41,6 +40,10 @@
       </div>
 
       <div class="topbar-actions">
+        <nav class="page-tabs" aria-label="เมนูหลัก">
+          <a href="/" class="page-tab">คลังงาน</a>
+          <a href="/checkin.html" class="page-tab is-active" aria-current="page">เช็คส่งงาน</a>
+        </nav>
         <span id="lastSyncedText" class="sync-time" aria-live="polite"></span>
         <button id="refreshBtn" type="button" class="btn btn-primary">
           <svg id="refreshIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -106,6 +109,10 @@
       </div>
 
       <div id="emptyState" class="state-box hidden">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
         <p class="empty-title">ไม่พบข้อมูลที่ตรงกับเงื่อนไข</p>
         <p class="empty-sub">ลองเปลี่ยนคำค้นหาหรือตัวกรองดูอีกครั้ง</p>
       </div>
@@ -210,6 +217,17 @@
     const STATUS_LABELS = { complete: 'ส่งครบ', partial: 'ส่งบางชิ้น', none: 'ยังไม่ส่ง' };
     const STATUS_ICONS = { complete: '✓', partial: '◐', none: '✕' };
 
+    // ไอคอนเล็ก ๆ ใน summary card (stroke ใช้ currentColor ตามสีของการ์ด)
+    const CARD_ICONS = {
+      people: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+      layers: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>',
+      check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M20 6 9 17l-5-5"/></svg>',
+      half: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /></svg>',
+      x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" width="16" height="16"><path d="M18 6 6 18M6 6l12 12"/></svg>',
+      file: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><polyline points="13 2 13 9 20 9"/></svg>',
+      alert: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
+    };
+
     function currentAssignments() {
       const all = state.report?.assignments || [];
       return state.assignment === 'all' ? all : all.filter(a => a === state.assignment);
@@ -231,29 +249,45 @@
     function renderSummary() {
       const s = state.report?.summary;
       if (!s) { el.summaryCards.innerHTML = ''; return; }
+
+      const pct = s.totalPairs > 0 ? Math.round((s.submittedPairs / s.totalPairs) * 100) : 0;
+      const missingPairs = Math.max(0, s.totalPairs - s.submittedPairs);
+
       const cards = [
-        { label: 'นักเรียนทั้งหมด', value: s.studentCount + ' คน', cls: '' },
-        { label: 'งานชิ้นทั้งหมด', value: s.assignmentCount + ' ชิ้น', cls: '' },
-        { label: 'ส่งงานแล้ว (ชิ้น/คน)', value: `${s.submittedPairs} / ${s.totalPairs}`, cls: 'card-accent' },
-        { label: 'ส่งครบทุกชิ้น', value: s.completeStudents + ' คน', cls: 'card-green' },
-        { label: 'ส่งบางชิ้น', value: s.partialStudents + ' คน', cls: 'card-amber' },
-        { label: 'ยังไม่ส่งเลย', value: s.noneStudents + ' คน', cls: 'card-red' },
-        { label: 'ไฟล์ทั้งหมด', value: s.totalFiles + ' ไฟล์', cls: '' },
+        { label: 'นักเรียนทั้งหมด', value: `${s.studentCount} คน`, icon: 'people' },
+        { label: 'งานชิ้นทั้งหมด', value: `${s.assignmentCount} ชิ้น`, icon: 'layers' },
+        { label: 'ส่งครบทุกชิ้น', value: `${s.completeStudents} คน`, icon: 'check', cls: 'card-green' },
+        { label: 'ส่งบางชิ้น', value: `${s.partialStudents} คน`, icon: 'half', cls: 'card-amber' },
+        { label: 'ยังไม่ส่งเลย', value: `${s.noneStudents} คน`, icon: 'x', cls: 'card-red' },
+        { label: 'ไฟล์ทั้งหมด', value: `${s.totalFiles} ไฟล์`, icon: 'file' },
       ];
       if (s.unknownSenderFileCount > 0) {
-        cards.push({ label: 'ระบุผู้ส่งไม่ได้', value: s.unknownSenderFileCount + ' ไฟล์', cls: 'card-amber' });
+        cards.push({ label: 'ระบุผู้ส่งไม่ได้', value: `${s.unknownSenderFileCount} ไฟล์`, icon: 'alert', cls: 'card-amber' });
       }
-      el.summaryCards.innerHTML = cards.map(c => `
-        <div class="summary-card ${c.cls}">
+
+      const hero = `
+        <div class="summary-card is-hero card-accent">
+          <div class="summary-ring" style="--pct:${pct}"><span>${pct}%</span></div>
+          <div class="summary-copy">
+            <div class="summary-value">${s.submittedPairs} / ${s.totalPairs}</div>
+            <div class="summary-label">ส่งงานแล้ว (ชิ้น / คน)</div>
+            <div class="summary-sub">${missingPairs > 0 ? `ยังขาดอีก ${missingPairs} ชิ้น` : 'ส่งครบทุกชิ้นแล้ว'}</div>
+          </div>
+        </div>`;
+
+      el.summaryCards.innerHTML = hero + cards.map(c => `
+        <div class="summary-card ${c.cls || ''}">
+          <span class="summary-icon" aria-hidden="true">${CARD_ICONS[c.icon] || ''}</span>
           <div class="summary-value">${escapeHtml(c.value)}</div>
           <div class="summary-label">${escapeHtml(c.label)}</div>
         </div>`).join('');
     }
 
     // ---- Matrix table ----
-    function cellHtml(files) {
+    function cellHtml(files, assignmentLabel) {
+      const label = escapeHtml(assignmentLabel || '');
       if (!files || files.length === 0) {
-        return '<td class="cell cell-missing" title="ยังไม่ส่ง"><span class="cell-x">—</span></td>';
+        return `<td class="cell cell-missing" data-label="${label}" title="ยังไม่ส่ง"><span class="cell-x">—</span></td>`;
       }
       const items = files.map(f => {
         const name = escapeHtml(f.name);
@@ -263,10 +297,27 @@
           ? `<li><a href="${url}" target="_blank" rel="noopener noreferrer">${name}</a>${meta}</li>`
           : `<li>${name}${meta}</li>`;
       }).join('');
-      return `<td class="cell cell-submitted">
-        <span class="cell-check">✓ ${files.length}</span>
-        <ul class="cell-files">${items}</ul>
+      // ใช้ details เพื่อให้ช่องสูงเท่ากันทุกแถว แล้วค่อยคลิกกางรายชื่อไฟล์
+      return `<td class="cell cell-submitted" data-label="${label}">
+        <details class="cell-details">
+          <summary class="cell-check" title="ดูไฟล์ที่ส่ง">✓ ${files.length}</summary>
+          <ul class="cell-files">${items}</ul>
+        </details>
       </td>`;
+    }
+
+    function nameInitials(name, id) {
+      const clean = String(name || '').replace(/^รหัส\s*/, '').replace(/\s+/g, ' ').trim();
+      const parts = clean.split(' ').filter(Boolean);
+      if (parts.length === 0) return (id || '?').slice(-2);
+      if (parts.length === 1) return parts[0].slice(0, 2);
+      return parts[0][0] + parts[1][0];
+    }
+
+    function hueFromKey(key) {
+      let hue = 0;
+      for (const ch of String(key || '')) hue = (hue * 31 + ch.codePointAt(0)) % 360;
+      return hue;
     }
 
     function renderMatrix() {
@@ -312,12 +363,15 @@
           <tr class="row-${s.status}">
             <td class="col-id">${escapeHtml(s.id || '—')}</td>
             <td class="col-name">
-              <span class="student-name">${escapeHtml(s.name)}</span>
-              ${s.fromRoster ? '<span class="badge-roster" title="มาจากรายชื่อที่กำหนด">รายชื่อ</span>' : ''}
+              <div class="student-cell">
+                <span class="avatar" style="--hue:${hueFromKey(s.id || s.name)}" aria-hidden="true">${escapeHtml(nameInitials(s.name, s.id))}</span>
+                <span class="student-name">${escapeHtml(s.name)}</span>
+                ${s.fromRoster ? '<span class="badge-roster" title="มาจากรายชื่อที่กำหนด">รายชื่อ</span>' : ''}
+              </div>
             </td>
             <td class="col-status"><span class="status-chip status-${s.status}">${STATUS_ICONS[s.status]} ${STATUS_LABELS[s.status]}</span></td>
             <td class="col-count"><strong>${s.submittedCount}</strong>/${totalAssignments}</td>
-            ${assignments.map(a => cellHtml(s.submissions[a])).join('')}
+            ${assignments.map(a => cellHtml(s.submissions[a], a)).join('')}
             <td class="col-missing">${missingHtml}</td>
           </tr>`;
       }).join('');
@@ -335,11 +389,16 @@
       }
       el.assignmentSummary.innerHTML = list.map(a => {
         const pct = studentCount > 0 ? Math.round((a.submittedStudents / studentCount) * 100) : 0;
+        const level = pct >= 80 ? 'is-high' : pct >= 50 ? 'is-mid' : 'is-low';
+        const missingStudents = Math.max(0, studentCount - a.submittedStudents);
+        const missingText = missingStudents > 0
+          ? ` · <span class="assign-missing">ขาด ${missingStudents} คน</span>`
+          : '';
         return `
           <div class="assign-row">
             <div class="assign-name">${escapeHtml(a.name)}</div>
-            <div class="assign-bar"><div class="assign-bar-fill" style="width:${pct}%"></div></div>
-            <div class="assign-stats">${a.submittedStudents}/${studentCount} คน · ${a.totalFiles} ไฟล์ · ${pct}%</div>
+            <div class="assign-bar"><div class="assign-bar-fill ${level}" style="width:${pct}%"></div></div>
+            <div class="assign-stats">${a.submittedStudents}/${studentCount} คน · ${a.totalFiles} ไฟล์ · ${pct}%${missingText}</div>
           </div>`;
       }).join('');
     }

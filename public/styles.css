@@ -15,6 +15,13 @@
   --sky-soft: #e0f2fe;
   --blue-soft: #eff6ff;
 
+  --success: #15803d;
+  --success-soft: #dcfce7;
+  --warn: #b45309;
+  --warn-soft: #fef3c7;
+  --danger: #b91c1c;
+  --danger-soft: #fee2e2;
+
   --radius-sm: 10px;
   --radius-md: 14px;
   --radius-lg: 18px;
@@ -196,6 +203,46 @@ select,
   align-items: center;
   gap: 12px;
   flex-shrink: 0;
+}
+
+/* แท็บนำทางหลัก (คลังงาน / เช็คส่งงาน) */
+.page-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--blue-soft);
+}
+
+.page-tab {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.page-tab:hover {
+  color: var(--blue);
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.page-tab.is-active {
+  background: var(--surface);
+  color: var(--navy);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08), 0 4px 10px -4px rgba(37, 99, 235, 0.35);
+}
+
+.page-tab:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
 }
 
 .sync-time {
@@ -1024,6 +1071,12 @@ select,
     flex-wrap: wrap;
   }
 
+  /* ให้แท็บอยู่ซ้ายและปุ่มรีเฟรชอยู่ขวา เมื่อ topbar ตัดขึ้นบรรทัดใหม่ */
+  .topbar-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
   .filter-controls {
     grid-template-columns: 1fr;
   }
@@ -1153,88 +1206,264 @@ select,
 
 .summary-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(156px, 1fr));
   gap: 12px;
-  margin: 14px 0;
+  margin: 16px 0;
 }
 
 .summary-card {
+  --tone: var(--navy);
+  --tone-soft: var(--blue-soft);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
   background: var(--surface);
+  background: linear-gradient(180deg, var(--surface) 0%, color-mix(in srgb, var(--tone-soft) 60%, #fff) 100%);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-sm);
-  padding: 14px 16px;
+  padding: 15px 16px 14px;
+  overflow: hidden;
+}
+
+/* แถบสีบางด้านบน ทำให้แยกอารมณ์แต่ละการ์ดได้ก่อนอ่านตัวเลข */
+.summary-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: linear-gradient(90deg, var(--tone), transparent 88%);
+}
+
+.summary-card .summary-icon {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: var(--tone-soft);
+  color: var(--tone);
 }
 
 .summary-card .summary-value {
-  font-size: 1.45rem;
+  font-size: 1.4rem;
   font-weight: 700;
   line-height: 1.2;
-  color: var(--navy);
+  color: var(--tone);
+  font-variant-numeric: tabular-nums;
 }
 
 .summary-card .summary-label {
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   color: var(--text-muted);
-  margin-top: 4px;
+  margin-top: 1px;
 }
 
-.summary-card.card-accent .summary-value { color: var(--blue); }
-.summary-card.card-green .summary-value { color: #15803d; }
-.summary-card.card-amber .summary-value { color: #b45309; }
-.summary-card.card-red .summary-value { color: #b91c1c; }
+.summary-card .summary-sub {
+  font-size: 0.76rem;
+  color: var(--text-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.summary-card.card-accent { --tone: var(--blue); --tone-soft: var(--blue-soft); }
+.summary-card.card-green { --tone: var(--success); --tone-soft: var(--success-soft); }
+.summary-card.card-amber { --tone: var(--warn); --tone-soft: var(--warn-soft); }
+.summary-card.card-red { --tone: var(--danger); --tone-soft: var(--danger-soft); }
+
+/* การ์ดเด่น: รวมยอดส่งแล้ว + วงแหวนเปอร์เซ็นต์ */
+.summary-card.is-hero {
+  grid-column: span 2;
+  flex-direction: row;
+  align-items: center;
+  gap: 18px;
+  padding: 16px 18px;
+  background: linear-gradient(120deg, var(--blue-soft) 0%, var(--surface) 58%, var(--sky-soft) 100%);
+}
+
+.summary-card.is-hero .summary-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.summary-card.is-hero .summary-value { font-size: 1.55rem; }
+
+.summary-ring {
+  --pct: 0;
+  position: relative;
+  flex: 0 0 auto;
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: conic-gradient(var(--blue) calc(var(--pct) * 1%), var(--border-strong) 0);
+}
+
+.summary-ring::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border-radius: 50%;
+  background: var(--surface);
+}
+
+.summary-ring span {
+  position: relative;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--navy);
+  font-variant-numeric: tabular-nums;
+}
 
 .matrix-wrap {
   overflow-x: auto;
   max-width: 100%;
+  border-top: 1px solid var(--border);
 }
 
 .matrix {
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
   width: 100%;
+  min-width: 760px;
   font-size: 0.86rem;
-  min-width: 720px;
+  font-variant-numeric: tabular-nums;
+  background: var(--surface);
 }
 
 .matrix th,
 .matrix td {
-  border: 1px solid var(--border);
-  padding: 8px 10px;
-  vertical-align: top;
+  padding: 9px 11px;
+  border-bottom: 1px solid var(--border);
+  border-right: 1px solid var(--border);
   text-align: left;
+  vertical-align: top;
+}
+
+.matrix th:first-child,
+.matrix td:first-child {
+  border-left: 1px solid var(--border);
 }
 
 .matrix thead th {
-  background: var(--surface-soft);
-  color: var(--navy);
-  font-weight: 600;
   position: sticky;
   top: 0;
-  z-index: 1;
+  z-index: 2;
+  background: var(--surface-soft);
+  border-top: 1px solid var(--border);
+  color: var(--navy);
+  font-weight: 600;
   white-space: nowrap;
 }
 
-.matrix td.col-id,
-.matrix th.col-id { white-space: nowrap; color: var(--text-muted); }
-.matrix td.col-name .student-name { font-weight: 600; }
+/* ตรึงรหัส/ชื่อไว้ตอนเลื่อนแนวนอน งานชิ้นเยอะจะได้ไม่ลืมว่าแถวใคร */
+.matrix .col-id,
+.matrix .col-name {
+  position: sticky;
+  z-index: 1;
+  background: var(--surface);
+}
+
+.matrix .col-id {
+  left: 0;
+  width: 76px;
+  min-width: 76px;
+  color: var(--text-muted);
+}
+
+.matrix .col-name {
+  left: 76px;
+  min-width: 200px;
+  max-width: 260px;
+}
+
+.matrix thead .col-id,
+.matrix thead .col-name {
+  z-index: 3;
+  background: var(--surface-soft);
+}
+
 .matrix .col-count { white-space: nowrap; }
 .matrix .col-status { white-space: nowrap; }
-.matrix td.col-assign { min-width: 150px; }
+.matrix td.col-assign { min-width: 148px; }
 
-.matrix tr.row-none { background: #fff7f7; }
-.matrix tr.row-partial { background: #fffbeb; }
-.matrix tr.row-complete { background: #f6fef9; }
+/* สถานะใช้แถบสีบางด้านซ้ายแทนการทาพื้นทั้งแถว (ตารางจะได้ไม่ลายตา) */
+.matrix tr.row-none { --row-tone: var(--danger); }
+.matrix tr.row-partial { --row-tone: var(--warn); }
+.matrix tr.row-complete { --row-tone: var(--success); }
 
-.cell-missing { text-align: center; color: var(--text-soft); }
+.matrix tbody td.col-id { box-shadow: inset 3px 0 0 var(--row-tone, transparent); }
+.matrix tbody tr:hover td { background: var(--blue-soft); }
+
+.student-cell {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+/* อักษรย่อสีตามรหัส ช่วยสแกนชื่อด้วยตาเร็วขึ้น */
+.avatar {
+  --hue: 210;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  background: hsl(var(--hue) 85% 94%);
+  color: hsl(var(--hue) 55% 32%);
+  box-shadow: inset 0 0 0 1px hsl(var(--hue) 70% 82%);
+}
+
+.student-cell .student-name {
+  min-width: 0;
+  font-weight: 600;
+  word-break: break-word;
+}
+
+.cell-missing {
+  text-align: center;
+  color: var(--text-soft);
+}
+
 .cell-missing .cell-x { font-size: 1rem; }
-.cell-submitted { background: rgba(21, 128, 61, 0.04); }
+
+.cell-submitted {
+  background: #f7fdf9;
+  background: color-mix(in srgb, var(--success-soft) 45%, #fff);
+}
+
+.cell-details { display: inline-block; }
+
+.cell-details > summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.cell-details > summary::-webkit-details-marker { display: none; }
+
+.cell-details > summary::after {
+  content: '▾';
+  margin-left: 5px;
+  font-size: 0.7em;
+  opacity: 0.7;
+}
+
+.cell-details[open] > summary::after { content: '▴'; }
 
 .cell-check {
   display: inline-block;
-  background: #dcfce7;
-  color: #15803d;
   border-radius: 999px;
-  padding: 1px 8px;
+  padding: 1px 9px;
+  background: var(--success-soft);
+  color: var(--success);
   font-weight: 700;
   font-size: 0.78rem;
   white-space: nowrap;
@@ -1242,12 +1471,11 @@ select,
 
 .cell-files {
   list-style: none;
-  margin: 6px 0 0;
-  padding: 0;
+  margin: 7px 0 0;
+  padding: 0 0 0 2px;
   font-size: 0.78rem;
   color: var(--text-muted);
-  max-height: 120px;
-  overflow-y: auto;
+  max-width: 240px;
 }
 
 .cell-files li { margin: 2px 0; word-break: break-word; }
@@ -1263,9 +1491,9 @@ select,
   white-space: nowrap;
 }
 
-.status-complete { background: #dcfce7; color: #15803d; }
-.status-partial { background: #fef3c7; color: #b45309; }
-.status-none { background: #fee2e2; color: #b91c1c; }
+.status-complete { background: var(--success-soft); color: var(--success); }
+.status-partial { background: var(--warn-soft); color: var(--warn); }
+.status-none { background: var(--danger-soft); color: var(--danger); }
 
 .chip {
   display: inline-block;
@@ -1278,7 +1506,7 @@ select,
   word-break: break-word;
 }
 
-.chip-missing { background: #fee2e2; color: #b91c1c; }
+.chip-missing { background: var(--danger-soft); color: var(--danger); }
 
 .badge-roster {
   display: inline-block;
@@ -1295,17 +1523,17 @@ select,
 
 .assign-row {
   display: grid;
-  grid-template-columns: minmax(120px, 1.2fr) 2fr minmax(150px, auto);
+  grid-template-columns: minmax(110px, 1.1fr) 2fr minmax(180px, auto);
   gap: 12px;
   align-items: center;
-  padding: 7px 0;
+  padding: 8px 0;
   border-bottom: 1px dashed var(--border);
   font-size: 0.86rem;
 }
 
 .assign-row:last-child { border-bottom: none; }
 .assign-name { font-weight: 600; color: var(--navy); word-break: break-word; }
-.assign-stats { color: var(--text-muted); white-space: nowrap; text-align: right; }
+.assign-stats { color: var(--text-muted); text-align: right; font-variant-numeric: tabular-nums; }
 
 .assign-bar {
   height: 8px;
@@ -1316,9 +1544,16 @@ select,
 
 .assign-bar-fill {
   height: 100%;
-  background: var(--blue);
   border-radius: 999px;
+  background: var(--blue);
+  transition: width 0.55s ease;
 }
+
+.assign-bar-fill.is-high { background: linear-gradient(90deg, #34d399, var(--success)); }
+.assign-bar-fill.is-mid { background: linear-gradient(90deg, #fbbf24, #d97706); }
+.assign-bar-fill.is-low { background: linear-gradient(90deg, #f87171, var(--danger)); }
+
+.assign-missing { color: var(--danger); font-weight: 600; }
 
 .unknown-list {
   list-style: none;
@@ -1338,39 +1573,9 @@ select,
 
 
 /* ---- Footer ---- */
-.site-footer {
-  margin-top: 28px;
-  padding: 18px 0 24px;
-  border-top: 1px solid var(--border);
-  color: var(--text-muted);
-  font-size: 0.85rem;
-  text-align: center;
-}
-
 .site-footer a { color: var(--blue); }
 .site-footer a:hover { color: var(--blue-hover); }
 
-
-
-.site-footer-inner {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.ig-link { display: inline-flex; line-height: 0; }
-
-.ig-icon {
-  border-radius: 6px;
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
-}
-
-.ig-link:hover .ig-icon {
-  transform: scale(1.12);
-  box-shadow: 0 2px 8px rgba(214, 36, 159, 0.35);
-}
 
 
 /* ---- Footer (pretty) ---- */
@@ -1488,5 +1693,154 @@ select,
 @media (prefers-reduced-motion: reduce) {
   .site-footer .social-link:hover { transform: none; }
   .social-link:hover .social-icon { transform: none; }
+}
+
+/* ---- ตารางเช็คส่งงานบนมือถือ: เปลี่ยนเป็นบัตรรายคน ---- */
+@media (max-width: 720px) {
+  .matrix-wrap {
+    overflow: visible;
+    border-top: 0;
+  }
+
+  .matrix,
+  .matrix tbody {
+    display: block;
+    min-width: 0;
+  }
+
+  .matrix thead { display: none; }
+
+  .matrix tbody tr {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 6px 10px;
+    margin: 0 0 10px;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--row-tone, var(--border));
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .matrix tbody td {
+    display: block;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    min-width: 0;
+  }
+
+  .matrix tbody td.col-id {
+    position: static;
+    width: auto;
+    min-width: 0;
+    align-self: center;
+    font-size: 0.78rem;
+  }
+
+  .matrix tbody td.col-name {
+    position: static;
+    grid-column: 2;
+    min-width: 0;
+    max-width: none;
+  }
+
+  .matrix tbody td.col-status {
+    grid-column: 3;
+    justify-self: end;
+  }
+
+  .matrix tbody td.col-count {
+    grid-column: 1 / -1;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+
+  .matrix tbody td.col-count::before { content: 'ส่งแล้ว '; }
+
+  .matrix tbody td.col-assign,
+  .matrix tbody td.col-missing {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  .matrix tbody td.col-assign::before {
+    content: attr(data-label);
+    flex: 0 0 92px;
+    font-size: 0.74rem;
+    color: var(--text-soft);
+  }
+
+  .matrix tbody td.col-missing::before {
+    content: 'ยังไม่ส่ง';
+    flex: 0 0 92px;
+    font-size: 0.74rem;
+    color: var(--text-soft);
+  }
+
+  /* ช่องว่าง ๆ ไม่ต้องแสดงบนบัตร เพราะมีรายการ "ยังไม่ส่ง" อยู่แล้ว */
+  .matrix tbody td.cell-missing { display: none; }
+
+  .matrix tbody tr:hover td { background: transparent; }
+
+  .cell-submitted { background: transparent; }
+  .cell-files { max-width: none; }
+
+  .summary-card.is-hero { grid-column: 1 / -1; }
+  .assign-row { grid-template-columns: 1fr; gap: 6px; }
+  .assign-stats { text-align: left; }
+}
+
+/* ---- สั่งพิมพ์ใบเช็คส่งงาน ---- */
+@media print {
+  body { background: #fff; }
+
+  .topbar,
+  .toolbar,
+  .site-footer,
+  .toast,
+  .error-banner,
+  .summary-icon,
+  .summary-card::before {
+    display: none !important;
+  }
+
+  .container { max-width: none; padding: 0; }
+  .main-content { padding: 0; }
+
+  .gallery-card {
+    border: 0;
+    box-shadow: none;
+    margin: 0;
+  }
+
+  .summary-cards { display: none; }
+
+  .matrix { min-width: 0; font-size: 10pt; }
+  .matrix thead th,
+  .matrix .col-id,
+  .matrix .col-name {
+    position: static;
+  }
+
+  .matrix tbody tr:hover td { background: transparent; }
+  tr,
+  .gallery-card { break-inside: avoid; }
+
+  /* พิมพ์เฉพาะจำนวนไฟล์ ไม่ต้องกดเปิด details */
+  .cell-check {
+    background: transparent;
+    color: #000;
+    padding: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .assign-bar-fill { transition: none; }
+  .summary-card::before { background: var(--tone); }
 }
 
