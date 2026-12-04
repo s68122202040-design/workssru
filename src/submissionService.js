@@ -10,7 +10,7 @@ import {
 } from './senderService.js';
 
 export const ROOT_ASSIGNMENT = 'โฟลเดอร์หลัก';
-export const ROSTER_DIR = process.env.ROSTER_DIR || path.resolve('roster');
+export const ROSTER_DIR = path.resolve('roster');
 
 function sortThai(values) {
   return values.sort((a, b) => a.localeCompare(b, 'th'));

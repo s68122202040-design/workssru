@@ -49,18 +49,3 @@ public/                   หน้าเว็บ (index.html, checkin.html)
 roster/                   รายชื่อนักเรียน/งานชิ้น (ไม่บังคับ)
 api/                      Vercel serverless
 ```
-
-
-## Deploy บน Vercel
-
-- โครงสร้างพร้อมแล้ว: `api/` serverless (`health`, `files`, `submissions`) + static `public/` + `vercel.json`
-- `vercel.json`: `framework:null`, `outputDirectory:"public"`, `functions.api/*.js.includeFiles="roster/**"`, `maxDuration:30`
-- **Env (Vercel → Settings → Environment Variables)**:
-  - `DRIVE_FOLDER_ID` — ไอดีโฟลเดอร์ Google Drive (ค่าเริ่มต้นในโค้ดไว้แล้ว)
-  - `GOOGLE_API_KEY` *(แนะนำ)* — ใช้ Drive API จริง (`scanViaApiKey`); ไม่ใส่จะใช้ scrape `embeddedfolderview` (ต้อง Drive เปิดสาธารณะ)
-  - `ROSTER_DIR` *(ไม่บังคับ)* — เปลี่ยนโฟลเดอร์ roster; ค่าเริ่มต้น `roster/`
-- โฟลเดอร์ `roster/` (`students.json`, `assignments.json`) ต้อง commit + ถูก bundle เข้าฟังก์ชัน (`includeFiles`)
-- cache Drive บน Vercel เขียนลง `os.tmpdir()` (IS_VERCEL) — ไม่บังคับใช้ `data/drive-cache.json`; ทุก request ที่ไม่ cache จะสแกน Drive ใหม่, กด `?refresh=1` บังคับ
-- `server.js` (server เอง) ใช้ตอน local; บน Vercel ใช้ `api/*` + static แทน
-- `node >= 20`, `"type":"module"`
-
