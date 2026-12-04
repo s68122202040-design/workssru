@@ -296,7 +296,7 @@ select,
 }
 
 .btn-outline-sm {
-  background: #ffffff;
+  background: var(--surface);
   color: var(--text);
   border: 1px solid var(--border-strong);
   padding: 7px 12px;
@@ -371,7 +371,7 @@ select,
   height: 40px;
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
-  background: #ffffff;
+  background: var(--surface);
   color: var(--text);
   font-size: 0.9rem;
   outline: none;
@@ -472,7 +472,7 @@ select,
 .file-card {
   display: flex;
   flex-direction: column;
-  background: #ffffff;
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   overflow: hidden;
@@ -592,7 +592,7 @@ select,
   font-weight: 600;
   background: var(--blue-soft);
   color: var(--blue);
-  border: 1px solid #dbeafe;
+  border: 1px solid var(--border);
   white-space: nowrap;
 }
 
@@ -600,10 +600,21 @@ select,
   position: absolute;
   top: 10px;
   left: 10px;
-  background: rgba(255, 255, 255, 0.94);
+  gap: 5px;
+  background: var(--surface);
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
   border-color: var(--border);
   box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
   z-index: 1;
+}
+
+/* จุดสีบอกชนิดไฟล์ในป้าย type badge */
+.type-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
 }
 
 /* Card body */
@@ -638,12 +649,12 @@ select,
 .sender-chip {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 5px;
   max-width: 100%;
-  padding: 2px 8px;
+  padding: 2px 8px 2px 3px;
   border-radius: 999px;
   background: var(--blue-soft);
-  border: 1px solid #dbeafe;
+  border: 1px solid var(--border);
   color: var(--blue);
   font-weight: 600;
   font-size: 0.78rem;
@@ -652,6 +663,22 @@ select,
 
 .sender-chip svg {
   flex-shrink: 0;
+}
+
+.sender-avatar {
+  --hue: 210;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  background: hsl(var(--hue) 85% 92%);
+  color: hsl(var(--hue) 55% 32%);
+  box-shadow: inset 0 0 0 1px hsl(var(--hue) 70% 82%);
 }
 
 .sender-text {
@@ -734,7 +761,7 @@ select,
 .modal-header {
   padding: 12px 18px;
   border-bottom: 1px solid var(--border);
-  background: #ffffff;
+  background: var(--surface);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -940,91 +967,6 @@ select,
   color: var(--text-muted);
 }
 
-/* Student Check-in Page */
-.student-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 16px;
-  padding: 12px;
-}
-
-.student-card {
-  background: #ffffff;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  padding: 20px 16px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  transition: border-color 0.16s ease, background 0.16s ease;
-  cursor: pointer;
-}
-
-.student-card:hover {
-  border-color: var(--sky);
-  background: var(--surface-soft);
-}
-
-.student-card.checked {
-  border-color: var(--blue);
-  background: var(--blue-soft);
-}
-
-.student-card.checked .student-name {
-  color: var(--navy);
-}
-
-.student-card:focus-visible {
-  outline: 3px solid rgba(14, 165, 233, 0.35);
-  outline-offset: 2px;
-}
-
-.student-id {
-  font-size: 0.85rem;
-  color: var(--text-muted);
-  min-width: 80px;
-  font-family: 'Noto Sans Thai', sans-serif;
-}
-
-.student-name {
-  flex: 1;
-  font-size: 1rem;
-  font-weight: 500;
-  color: var(--text);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.check-label {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.check-symbol {
-  width: 18px;
-  height: 18px;
-  flex-shrink: 0;
-}
-
-/* Student file info badge */
-.student-file-info {
-  margin-left: 12px;
-  font-size: 0.78rem;
-  color: var(--text-muted);
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.student-file-info svg {
-  color: var(--sky);
-  flex-shrink: 0;
-}
-
 /* Toast */
 .toast {
   position: fixed;
@@ -1202,7 +1144,6 @@ select,
 /* ---- เน€เธเนเธเธชเนเธเธเธฒเธ (checkin) ---- */
 .muted { color: var(--text-muted); }
 .text-muted { color: var(--text-muted); }
-.ml-4 { margin-left: 0.4rem; }
 
 .summary-cards {
   display: grid;
@@ -1219,7 +1160,7 @@ select,
   flex-direction: column;
   gap: 8px;
   background: var(--surface);
-  background: linear-gradient(180deg, var(--surface) 0%, color-mix(in srgb, var(--tone-soft) 60%, #fff) 100%);
+  background: linear-gradient(180deg, var(--surface) 0%, color-mix(in srgb, var(--tone-soft) 60%, var(--surface)) 100%);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-sm);
@@ -1437,7 +1378,7 @@ select,
 
 .cell-submitted {
   background: #f7fdf9;
-  background: color-mix(in srgb, var(--success-soft) 45%, #fff);
+  background: color-mix(in srgb, var(--success-soft) 45%, var(--surface));
 }
 
 .cell-details { display: inline-block; }
@@ -1795,9 +1736,250 @@ select,
   .assign-stats { text-align: left; }
 }
 
+/* ---- Skeleton loading ---- */
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: var(--surface-soft);
+  border-radius: 8px;
+}
+
+.skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  animation: skeleton-shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes skeleton-shimmer {
+  100% { transform: translateX(100%); }
+}
+
+.skeleton-line {
+  height: 11px;
+  border-radius: 999px;
+  display: block;
+}
+
+.skeleton-line.sm { height: 9px; }
+
+.skeleton-card {
+  cursor: default;
+  pointer-events: none;
+}
+
+.skeleton-card:hover {
+  transform: none;
+  border-color: var(--border);
+  box-shadow: none;
+}
+
+.skeleton-card .card-thumb {
+  background: var(--surface-soft);
+  border-bottom: 1px solid var(--border);
+}
+
+.skeleton-card .card-body { gap: 10px; padding: 14px; }
+.skeleton-card .card-footer { justify-content: flex-start; gap: 10px; }
+
+.skeleton-table {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px;
+}
+
+.skeleton-row {
+  display: grid;
+  grid-template-columns: 56px minmax(120px, 1.6fr) repeat(3, minmax(60px, 1fr)) 88px;
+  gap: 14px;
+  align-items: center;
+}
+
+@media (max-width: 720px) {
+  .skeleton-row {
+    grid-template-columns: 40px minmax(0, 1fr) 60px;
+  }
+
+  .skeleton-row > :nth-child(n + 4) { display: none; }
+}
+
+/* ---- ปุ่มสลับธีม ---- */
+.btn-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.btn-icon:hover {
+  color: var(--blue);
+  border-color: var(--sky);
+  background: var(--surface-soft);
+}
+
+.btn-icon:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.theme-icon-sun { display: none; }
+:root[data-theme="dark"] .theme-icon-moon { display: none; }
+:root[data-theme="dark"] .theme-icon-sun { display: block; }
+
+/* ---- Dark theme ---- */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #0b1220;
+  --surface: #111a2b;
+  --surface-soft: #162134;
+  --border: #223049;
+  --border-strong: #334662;
+  --text: #e6edf7;
+  --text-muted: #a4b4cc;
+  --text-soft: #7e90a9;
+
+  --navy: #dbeafe;
+  --blue: #60a5fa;
+  --blue-hover: #93c5fd;
+  --blue-soft: #17263d;
+  --sky: #38bdf8;
+  --sky-soft: #0d2b3f;
+
+  --success: #4ade80;
+  --success-soft: #10301f;
+  --warn: #fbbf24;
+  --warn-soft: #3a2a0b;
+  --danger: #f87171;
+  --danger-soft: #3a1618;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4), 0 4px 12px rgba(0, 0, 0, 0.22);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.55);
+}
+
+:root[data-theme="dark"] .topbar {
+  background: rgba(17, 26, 43, 0.9);
+}
+
+:root[data-theme="dark"] .skeleton::after {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.06), transparent);
+}
+
+:root[data-theme="dark"] .card-thumb {
+  background: linear-gradient(135deg, #16243a, #1b3050);
+}
+
+:root[data-theme="dark"] .card-thumb-fallback {
+  background: linear-gradient(135deg, #152238, #1a2c46);
+}
+
+:root[data-theme="dark"] .file-type-icon {
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+:root[data-theme="dark"] .file-card:hover {
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.45);
+}
+
+:root[data-theme="dark"] .error-banner {
+  background: #3a1618;
+  border-color: #5b2226;
+  color: #fecaca;
+}
+
+:root[data-theme="dark"] .preview-stage {
+  background: #0a111d;
+}
+
+:root[data-theme="dark"] .preview-loading {
+  background: rgba(10, 17, 29, 0.9);
+}
+
+:root[data-theme="dark"] .preview-hint {
+  background: rgba(17, 26, 43, 0.97);
+}
+
+:root[data-theme="dark"] .toast {
+  background: #1d4ed8;
+}
+
+:root[data-theme="dark"] .btn-primary {
+  color: #08131f;
+  box-shadow: 0 4px 12px rgba(96, 165, 250, 0.25);
+}
+
+:root[data-theme="dark"] .btn-primary:hover:not(:disabled) {
+  color: #08131f;
+}
+
+:root[data-theme="dark"] .btn-sky {
+  background: #0d2b3f;
+  border-color: #155e75;
+  color: #7dd3fc;
+}
+
+:root[data-theme="dark"] .btn-sky:hover {
+  background: #12405a;
+}
+
+:root[data-theme="dark"] input::placeholder {
+  color: var(--text-soft);
+}
+
+:root[data-theme="dark"] .avatar {
+  background: hsl(var(--hue) 45% 24%);
+  color: hsl(var(--hue) 80% 82%);
+  box-shadow: inset 0 0 0 1px hsl(var(--hue) 50% 36%);
+}
+
+:root[data-theme="dark"] .sender-avatar {
+  background: hsl(var(--hue) 45% 24%);
+  color: hsl(var(--hue) 80% 82%);
+  box-shadow: inset 0 0 0 1px hsl(var(--hue) 50% 36%);
+}
+
+/* สีป้ายชนิดไฟล์แบบหม่นสำหรับธีมืด */
+:root[data-theme="dark"] .cat-pdf { background: #3a1618; color: #fca5a5; }
+:root[data-theme="dark"] .cat-word { background: #12233f; color: #93c5fd; }
+:root[data-theme="dark"] .cat-gdoc { background: #0d2b3f; color: #7dd3fc; }
+:root[data-theme="dark"] .cat-image { background: #0c2b30; color: #67e8f9; }
+:root[data-theme="dark"] .cat-text { background: #1c2534; color: #cbd5e1; }
+:root[data-theme="dark"] .cat-video { background: #241a3d; color: #c4b5fd; }
+:root[data-theme="dark"] .cat-archive,
+:root[data-theme="dark"] .cat-other,
+:root[data-theme="dark"] .cat-gsheet,
+:root[data-theme="dark"] .cat-gslide { background: #1e293b; color: #cbd5e1; }
+
 /* ---- สั่งพิมพ์ใบเช็คส่งงาน ---- */
 @media print {
   body { background: #fff; }
+
+  /* พิมพ์ออกกระดาษให้เป็นพื้นขาวเสมอ แม้เปิดโหมดืดอยู่ */
+  :root,
+  :root[data-theme="dark"] {
+    --bg: #fff;
+    --surface: #fff;
+    --surface-soft: #f8fafc;
+    --border: #d8dee9;
+    --border-strong: #b8c2d0;
+    --text: #111827;
+    --text-muted: #374151;
+    --text-soft: #4b5563;
+    --navy: #111827;
+    --blue-soft: #eff6ff;
+    --sky-soft: #e0f2fe;
+  }
 
   .topbar,
   .toolbar,

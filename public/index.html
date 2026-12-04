@@ -7,6 +7,18 @@
   <link rel="icon" type="image/svg+xml" href="/logo.svg" />
   <link rel="mask-icon" href="/logo.svg" color="#2563eb" />
   <meta name="theme-color" content="#2563eb" />
+  <script>
+    // กำหนดธีมก่อนวาดหน้า เพื่อไม่ให้กระพริบขาว/ดำ
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      } catch (e) {
+        document.documentElement.dataset.theme = 'light';
+      }
+    })();
+  </script>
   <meta name="description" content="คลังรวมงานและไฟล์ของนักเรียนจาก Google Drive พร้อมตัวอย่างไฟล์และช่องค้นหา" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -48,6 +60,15 @@
           <a href="/checkin.html" class="page-tab">เช็คส่งงาน</a>
         </nav>
         <span id="lastSyncedText" class="sync-time" aria-live="polite"></span>
+        <button id="themeToggle" type="button" class="btn-icon" aria-label="เปลี่ยนเป็นโหมดมืด" aria-pressed="false" title="สลับโหมดสว่าง/มืด">
+          <svg class="theme-icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <svg class="theme-icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+          </svg>
+        </button>
         <button id="refreshBtn" type="button" class="btn btn-primary">
           <svg id="refreshIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="23 4 23 10 17 10" />
@@ -100,11 +121,6 @@
     <section class="gallery-card" aria-label="รายการไฟล์งาน">
       <div class="list-header">
         <span id="resultSummary">กำลังโหลดรายการไฟล์...</span>
-      </div>
-
-      <div id="loadingState" class="state-box">
-        <div class="spinner"></div>
-        <p>กำลังดึงรายการไฟล์งานจาก Google Drive...</p>
       </div>
 
       <div id="emptyState" class="state-box hidden">
@@ -197,6 +213,7 @@
   <!-- Toast -->
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
+  <script src="/theme.js" defer></script>
   <script src="/app.js"></script>
 </body>
 </html>

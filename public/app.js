@@ -41,7 +41,6 @@ const el = {
   retryBtn: document.getElementById('retryBtn'),
 
   resultSummary: document.getElementById('resultSummary'),
-  loadingState: document.getElementById('loadingState'),
   emptyState: document.getElementById('emptyState'),
   fileGrid: document.getElementById('fileGrid'),
 
@@ -222,12 +221,45 @@ function getCardThumbnail(file) {
   return `https://drive.google.com/thumbnail?id=${encodeURIComponent(file.id)}&sz=w600`;
 }
 
-const PERSON_ICON = `
-  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-    <circle cx="12" cy="7" r="4" />
-  </svg>
-`;
+// ---- Skeleton loading ----
+function skeletonCards(count = 8) {
+  return Array.from({ length: count }, () => `
+    <div class="file-card skeleton-card" aria-hidden="true">
+      <div class="card-thumb skeleton"></div>
+      <div class="card-body">
+        <span class="skeleton skeleton-line" style="width:88%"></span>
+        <span class="skeleton skeleton-line" style="width:62%"></span>
+        <span class="skeleton skeleton-line sm" style="width:44%"></span>
+      </div>
+      <div class="card-footer">
+        <span class="skeleton skeleton-line sm" style="width:78px"></span>
+        <span class="skeleton skeleton-line sm" style="width:52px"></span>
+      </div>
+    </div>`).join('');
+}
+
+function showSkeletonCards(count = 8) {
+  el.fileGrid.innerHTML = skeletonCards(count);
+}
+
+// ---- ชื่อย่อย/สีอักษรย่อผู้ส่ง (ให้เข้าชุดกับหน้าเช็คส่งงาน) ----
+function nameInitials(name, id) {
+  const clean = String(name || '')
+    .replace(/^รหัส\s*/, '')
+    .replace(/^\d{3}\s*/, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  const parts = clean.split(' ').filter(Boolean);
+  if (parts.length === 0) return (id || '?').slice(-2);
+  if (parts.length === 1) return parts[0].slice(0, 2);
+  return parts[0][0] + parts[1][0];
+}
+
+function hueFromKey(key) {
+  let hue = 0;
+  for (const ch of String(key || '')) hue = (hue * 31 + ch.codePointAt(0)) % 360;
+  return hue;
+}
 
 function fileCard(file) {
   const sender = getSender(file);
@@ -254,7 +286,9 @@ function fileCard(file) {
           <span class="file-type-icon cat-${escapeHtml(file.category)}">${escapeHtml(iconText)}</span>
           <span class="thumb-hint">ไม่มีภาพตัวอย่าง</span>
         </div>
-        <span class="type-badge card-type-badge">${escapeHtml(file.typeLabel)}</span>
+        <span class="type-badge card-type-badge">
+          <span class="type-dot cat-${escapeHtml(file.category)}" aria-hidden="true"></span>${escapeHtml(file.typeLabel)}
+        </span>
       </div>
 
       <div class="card-body">
@@ -263,8 +297,8 @@ function fileCard(file) {
           ${
             sender.display
               ? `<span class="sender-chip" title="ผู้ส่ง: ${escapeHtml(sender.display)}">
-                  ${PERSON_ICON}
-                  <span class="sender-text">ผู้ส่ง: ${escapeHtml(sender.display)}</span>
+                  <span class="sender-avatar" style="--hue:${hueFromKey(sender.id || sender.display)}" aria-hidden="true">${escapeHtml(nameInitials(sender.display, sender.id))}</span>
+                  <span class="sender-text">${escapeHtml(sender.display)}</span>
                 </span>`
               : `<span class="sender-empty">ไม่ระบุผู้ส่ง</span>`
           }
@@ -346,8 +380,8 @@ async function fetchInitialData({ refresh = false } = {}) {
   el.errorBanner.classList.add('hidden');
 
   if (state.files.length === 0) {
-    el.loadingState.classList.remove('hidden');
     el.emptyState.classList.add('hidden');
+    showSkeletonCards();
   }
 
   try {
@@ -374,7 +408,6 @@ async function fetchInitialData({ refresh = false } = {}) {
     el.errorBanner.classList.remove('hidden');
     renderFileList();
   } finally {
-    el.loadingState.classList.add('hidden');
     setRefreshing(false);
   }
 }
