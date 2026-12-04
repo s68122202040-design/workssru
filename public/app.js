@@ -30,11 +30,6 @@ const el = {
   driveFolderLink: document.getElementById('driveFolderLink'),
   lastSyncedText: document.getElementById('lastSyncedText'),
   refreshBtn: document.getElementById('refreshBtn'),
-<<<<<<< HEAD
-  syncProgress: document.getElementById('syncProgress'),
-  syncProgressBar: document.getElementById('syncProgressBar'),
-=======
->>>>>>> 7bd32e33ce87628f8420e6d1ddc0412955edcb58
   refreshIcon: document.getElementById('refreshIcon'),
 
   searchInput: document.getElementById('searchInput'),
@@ -66,9 +61,6 @@ const el = {
   toast: document.getElementById('toast'),
 };
 
-<<<<<<< HEAD
-// toast แบบกลางมาจาก toast.js (window.showToast)
-=======
 let toastTimer = null;
 
 function showToast(message) {
@@ -79,7 +71,6 @@ function showToast(message) {
     el.toast.classList.add('hidden');
   }, 2400);
 }
->>>>>>> 7bd32e33ce87628f8420e6d1ddc0412955edcb58
 
 function escapeHtml(value = '') {
   return String(value)
@@ -348,10 +339,6 @@ function setRefreshing(loading) {
   state.isRefreshing = loading;
   el.refreshBtn.disabled = loading;
   el.refreshIcon.classList.toggle('spin', loading);
-<<<<<<< HEAD
-  el.syncProgress?.classList.toggle('hidden', !loading);
-=======
->>>>>>> 7bd32e33ce87628f8420e6d1ddc0412955edcb58
 }
 
 async function fetchInitialData({ refresh = false } = {}) {
@@ -380,11 +367,7 @@ async function fetchInitialData({ refresh = false } = {}) {
     renderAll();
 
     if (refresh) {
-<<<<<<< HEAD
-      showToast(`อัปเดตรายการไฟล์แล้ว (${state.files.length} ไฟล์)`, 'success');
-=======
       showToast(`อัปเดตรายการไฟล์แล้ว (${state.files.length} ไฟล์)`);
->>>>>>> 7bd32e33ce87628f8420e6d1ddc0412955edcb58
     }
   } catch (err) {
     el.errorMessage.textContent = err.message;
@@ -412,14 +395,10 @@ function directImageUrl(id) {
 
 function previewLoadingHtml() {
   return `
-<<<<<<< HEAD
-    <div id="previewLoading" class="preview-loading skeleton-preview" aria-label="กำลังโหลดตัวอย่าง"></div>
-=======
     <div id="previewLoading" class="preview-loading">
       <div class="spinner"></div>
       <p>กำลังโหลดตัวอย่าง...</p>
     </div>
->>>>>>> 7bd32e33ce87628f8420e6d1ddc0412955edcb58
   `;
 }
 
@@ -558,13 +537,6 @@ function openPreviewModal(fileId) {
   renderPreview(file);
   el.previewModal.classList.remove('hidden');
   document.body.style.overflow = 'hidden';
-<<<<<<< HEAD
-  // focus trap + restore (a11y)
-  openPreviewModal._lastFocused = document.activeElement;
-  const shell = el.previewModal.querySelector('.modal-shell');
-  openPreviewModal._trapCleanup = window.trapFocus ? window.trapFocus(shell) : null;
-=======
->>>>>>> 7bd32e33ce87628f8420e6d1ddc0412955edcb58
 }
 
 function closePreviewModal() {
@@ -573,11 +545,6 @@ function closePreviewModal() {
   el.previewContainer.innerHTML = '';
   el.previewModal.classList.add('hidden');
   document.body.style.overflow = '';
-<<<<<<< HEAD
-  openPreviewModal._trapCleanup?.();
-  openPreviewModal._lastFocused?.focus?.();
-=======
->>>>>>> 7bd32e33ce87628f8420e6d1ddc0412955edcb58
 }
 
 function moveToFile(offset) {
