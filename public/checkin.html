@@ -376,7 +376,7 @@
     function cellHtml(files, assignmentLabel) {
       const label = escapeHtml(assignmentLabel || '');
       if (!files || files.length === 0) {
-        return `<td class="cell cell-missing" data-label="${label}" title="ยังไม่ส่ง"><span class="cell-x">—</span></td>`;
+        return `<td class="cell cell-missing col-assign" data-label="${label}" title="ยังไม่ส่ง"><span class="cell-x">—</span></td>`;
       }
       const items = files.map(f => {
         const name = escapeHtml(f.name);
@@ -386,12 +386,10 @@
           ? `<li><a href="${url}" target="_blank" rel="noopener noreferrer">${name}</a>${meta}</li>`
           : `<li>${name}${meta}</li>`;
       }).join('');
-      // ใช้ details เพื่อให้ช่องสูงเท่ากันทุกแถว แล้วค่อยคลิกกางรายชื่อไฟล์
-      return `<td class="cell cell-submitted" data-label="${label}">
-        <details class="cell-details">
-          <summary class="cell-check" title="ดูไฟล์ที่ส่ง">✓ ${files.length}</summary>
-          <ul class="cell-files">${items}</ul>
-        </details>
+      // แสดงรายชื่อไฟล์ที่ส่งทันที ไม่ต้องกดกาง
+      return `<td class="cell cell-submitted col-assign" data-label="${label}">
+        <span class="cell-check" title="ไฟล์ที่ส่ง">✓ ${files.length}</span>
+        <ul class="cell-files">${items}</ul>
       </td>`;
     }
 

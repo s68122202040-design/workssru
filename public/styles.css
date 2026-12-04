@@ -1367,24 +1367,6 @@ select,
   background: color-mix(in srgb, var(--success-soft) 45%, var(--surface));
 }
 
-.cell-details { display: inline-block; }
-
-.cell-details > summary {
-  list-style: none;
-  cursor: pointer;
-}
-
-.cell-details > summary::-webkit-details-marker { display: none; }
-
-.cell-details > summary::after {
-  content: '▾';
-  margin-left: 5px;
-  font-size: 0.7em;
-  opacity: 0.7;
-}
-
-.cell-details[open] > summary::after { content: '▴'; }
-
 .cell-check {
   display: inline-block;
   border-radius: 999px;
@@ -1691,8 +1673,11 @@ select,
   .matrix tbody td.col-missing {
     grid-column: 1 / -1;
     display: flex;
+    flex-wrap: wrap;
     align-items: baseline;
-    gap: 8px;
+    gap: 4px 8px;
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
 
   .matrix tbody td.col-assign::before {
@@ -1700,6 +1685,13 @@ select,
     flex: 0 0 92px;
     font-size: 0.74rem;
     color: var(--text-soft);
+    word-break: break-word;
+  }
+
+  /* รายชื่อไฟล์ขึ้นบรรทัดใหม่เต็มความกว้างการ์ด ไม่ดันขอบจนล้น */
+  .matrix tbody td.col-assign .cell-files {
+    flex: 1 1 100%;
+    margin-top: 2px;
   }
 
   .matrix tbody td.col-missing::before {
