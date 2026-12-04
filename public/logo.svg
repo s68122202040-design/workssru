@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="คลังงานนักเรียน">
+  <defs>
+    <linearGradient id="logo-tile" x1="4" y1="0" x2="60" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3b82f6" />
+      <stop offset="0.52" stop-color="#2563eb" />
+      <stop offset="1" stop-color="#0ea5e9" />
+    </linearGradient>
+    <radialGradient id="logo-sheen" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse"
+      gradientTransform="translate(16 6) rotate(46) scale(46)">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.45" />
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect width="64" height="64" rx="16" fill="url(#logo-tile)" />
+  <rect width="64" height="64" rx="16" fill="url(#logo-sheen)" />
+  <rect x="1" y="1" width="62" height="62" rx="15" fill="none" stroke="#ffffff" stroke-opacity="0.24" />
+
+  <g transform="translate(32 32.6) scale(1.82) translate(-16 -13.4)">
+    <path d="M16 5.4 27.6 10.5 16 15.6 4.4 10.5 16 5.4Z" fill="#ffffff" />
+    <path d="M9.3 13.3v4.2c0 1.7 3 3.1 6.7 3.1s6.7-1.4 6.7-3.1v-4.2"
+      fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M27.6 10.6v7.2" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" />
+    <circle cx="27.6" cy="19.5" r="1.6" fill="#ffffff" />
+  </g>
+</svg>
