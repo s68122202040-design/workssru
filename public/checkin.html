@@ -11,10 +11,15 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/styles.css" />
+<<<<<<< HEAD
   <script>(function(){try{document.documentElement.setAttribute("data-theme","light");var a=localStorage.getItem("accent")||"blue";document.documentElement.setAttribute("data-accent",a);}catch(e){}})();</script>
 </head>
 <body>
   <a class="skip-link" href="#mainContent">ข้ามไปเนื้อหาหลัก</a>
+=======
+</head>
+<body>
+>>>>>>> 7bd32e33ce87628f8420e6d1ddc0412955edcb58
   <!-- Top Header -->
   <header class="topbar">
     <div class="container topbar-inner">
@@ -43,6 +48,7 @@
       </div>
 
       <div class="topbar-actions">
+<<<<<<< HEAD
         <span class="accent-picker" id="accentPicker" role="group" aria-label="เลือกสีธีม">
           <button type="button" class="accent-swatch" data-accent="blue" style="background:#2563eb" aria-label="สีฟ้า" aria-pressed="true"></button>
           <button type="button" class="accent-swatch" data-accent="teal" style="background:#0d9488" aria-label="สีเขียวอมฟ้า" aria-pressed="false"></button>
@@ -51,6 +57,8 @@
           <button type="button" class="accent-swatch" data-accent="amber" style="background:#d97706" aria-label="สีเหลืองอำพัน" aria-pressed="false"></button>
           <button type="button" class="accent-swatch" data-accent="slate" style="background:#475569" aria-label="สีเทา" aria-pressed="false"></button>
         </span>
+=======
+>>>>>>> 7bd32e33ce87628f8420e6d1ddc0412955edcb58
         <span id="lastSyncedText" class="sync-time" aria-live="polite"></span>
         <button id="refreshBtn" type="button" class="btn btn-primary">
           <svg id="refreshIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -64,12 +72,16 @@
     </div>
   </header>
 
+<<<<<<< HEAD
   <main class="container main-content" id="mainContent">
 
     <nav class="breadcrumb" aria-label="เส้นทาง">
       <a href="/">คลังงาน</a><span class="sep">/</span><span class="current">เช็คส่งงาน</span>
     </nav>
     <div id="syncProgress" class="sync-progress hidden" aria-hidden="true"><div id="syncProgressBar" class="sync-progress-bar"></div></div>
+=======
+  <main class="container main-content">
+>>>>>>> 7bd32e33ce87628f8420e6d1ddc0412955edcb58
     <!-- Error Banner -->
     <div id="errorBanner" class="error-banner hidden" role="alert">
       <div class="error-text">
@@ -81,7 +93,10 @@
 
     <!-- Summary Cards -->
     <section class="summary-cards" aria-label="สรุปผลการตรวจส่งงาน" id="summaryCards"></section>
+<<<<<<< HEAD
     <div id="overallProgress" class="overall-progress hidden"></div>
+=======
+>>>>>>> 7bd32e33ce87628f8420e6d1ddc0412955edcb58
 
     <!-- Controls -->
     <section class="toolbar" aria-label="ตัวกรองและการค้นหา">
@@ -116,6 +131,7 @@
         <span id="totalSummary" class="text-muted"></span>
       </div>
 
+<<<<<<< HEAD
       <div id="loadingState" class="skeleton-table" aria-label="กำลังโหลด">
         <div class="skeleton-row"><span class="skeleton skeleton-text"></span><span class="skeleton skeleton-text"></span><span class="skeleton skeleton-text"></span><span class="skeleton skeleton-text"></span></div>
         <div class="skeleton-row"><span class="skeleton skeleton-text"></span><span class="skeleton skeleton-text"></span><span class="skeleton skeleton-text"></span><span class="skeleton skeleton-text"></span></div>
@@ -131,11 +147,24 @@
         </span>
         <p class="empty-title">ไม่พบข้อมูลที่ตรงกับเงื่อนไข</p>
         <p class="empty-sub">ลองล้างคำค้นหา เปลี่ยนตัวกรอง หรือกด “รีเฟรช” เพื่ออัปเดตจาก Google Drive</p>
+=======
+      <div id="loadingState" class="state-box">
+        <div class="spinner"></div>
+        <p>กำลังตรวจสอบการส่งงานจาก Google Drive...</p>
+      </div>
+
+      <div id="emptyState" class="state-box hidden">
+        <p class="empty-title">ไม่พบข้อมูลที่ตรงกับเงื่อนไข</p>
+        <p class="empty-sub">ลองเปลี่ยนคำค้นหาหรือตัวกรองดูอีกครั้ง</p>
+>>>>>>> 7bd32e33ce87628f8420e6d1ddc0412955edcb58
       </div>
 
       <div id="matrixWrap" class="matrix-wrap hidden">
         <table class="matrix" id="matrixTable"></table>
+<<<<<<< HEAD
         <div id="matrixMobile" class="matrix-mobile" aria-label="การ์ดรายคน"></div>
+=======
+>>>>>>> 7bd32e33ce87628f8420e6d1ddc0412955edcb58
       </div>
     </section>
 
@@ -173,6 +202,7 @@
   </footer>
 
   <!-- Toast -->
+<<<<<<< HEAD
   
   <nav class="bottom-nav" aria-label="เมนูล่าง">
     <div class="bottom-nav-inner">
@@ -185,6 +215,10 @@
 
   <script src="/toast.js"></script>
   <script src="/ui-enhance.js"></script>
+=======
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+>>>>>>> 7bd32e33ce87628f8420e6d1ddc0412955edcb58
   <script>
     'use strict';
 
@@ -200,9 +234,12 @@
       errorMessage: document.getElementById('errorMessage'),
       retryBtn: document.getElementById('retryBtn'),
       summaryCards: document.getElementById('summaryCards'),
+<<<<<<< HEAD
       overallProgress: document.getElementById('overallProgress'),
       syncProgress: document.getElementById('syncProgress'),
       syncProgressBar: document.getElementById('syncProgressBar'),
+=======
+>>>>>>> 7bd32e33ce87628f8420e6d1ddc0412955edcb58
       searchInput: document.getElementById('searchInput'),
       statusFilter: document.getElementById('statusFilter'),
       assignmentFilter: document.getElementById('assignmentFilter'),
@@ -213,7 +250,10 @@
       emptyState: document.getElementById('emptyState'),
       matrixWrap: document.getElementById('matrixWrap'),
       matrixTable: document.getElementById('matrixTable'),
+<<<<<<< HEAD
       matrixMobile: document.getElementById('matrixMobile'),
+=======
+>>>>>>> 7bd32e33ce87628f8420e6d1ddc0412955edcb58
       assignmentSummary: document.getElementById('assignmentSummary'),
       unknownSection: document.getElementById('unknownSection'),
       unknownTitle: document.getElementById('unknownTitle'),
@@ -221,7 +261,17 @@
       toast: document.getElementById('toast'),
     };
 
+<<<<<<< HEAD
     // toast แบบกลางจาก toast.js
+=======
+    let toastTimer = null;
+    function showToast(message) {
+      el.toast.textContent = message;
+      el.toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.toast.classList.add('hidden'), 2600);
+    }
+>>>>>>> 7bd32e33ce87628f8420e6d1ddc0412955edcb58
 
     function escapeHtml(value = '') {
       return String(value)
@@ -262,7 +312,11 @@
     // ---- Summary cards ----
     function renderSummary() {
       const s = state.report?.summary;
+<<<<<<< HEAD
       if (!s) { el.summaryCards.innerHTML = ''; el.overallProgress.classList.add('hidden'); return; }
+=======
+      if (!s) { el.summaryCards.innerHTML = ''; return; }
+>>>>>>> 7bd32e33ce87628f8420e6d1ddc0412955edcb58
       const cards = [
         { label: 'นักเรียนทั้งหมด', value: s.studentCount + ' คน', cls: '' },
         { label: 'งานชิ้นทั้งหมด', value: s.assignmentCount + ' ชิ้น', cls: '' },
@@ -280,6 +334,7 @@
           <div class="summary-value">${escapeHtml(c.value)}</div>
           <div class="summary-label">${escapeHtml(c.label)}</div>
         </div>`).join('');
+<<<<<<< HEAD
       renderOverallProgress(s);
     }
 
@@ -303,6 +358,8 @@
         window.showToast?.('🎉 ทุกคนส่งงานครบทุกชิ้น!', 'success');
       }
       renderOverallProgress._lastPct = pct;
+=======
+>>>>>>> 7bd32e33ce87628f8420e6d1ddc0412955edcb58
     }
 
     // ---- Matrix table ----
@@ -357,7 +414,10 @@
         </thead>`;
 
       const rows = students.map(s => {
+<<<<<<< HEAD
         const pct = totalAssignments > 0 ? Math.round((s.submittedCount / totalAssignments) * 100) : 0;
+=======
+>>>>>>> 7bd32e33ce87628f8420e6d1ddc0412955edcb58
         const missingShown = state.assignment === 'all'
           ? s.missing
           : (s.submissions[state.assignment]?.length ? [] : [state.assignment]);
@@ -372,14 +432,19 @@
               ${s.fromRoster ? '<span class="badge-roster" title="มาจากรายชื่อที่กำหนด">รายชื่อ</span>' : ''}
             </td>
             <td class="col-status"><span class="status-chip status-${s.status}">${STATUS_ICONS[s.status]} ${STATUS_LABELS[s.status]}</span></td>
+<<<<<<< HEAD
             <td class="col-count"><strong>${s.submittedCount}</strong>/${totalAssignments}
               <div class="progress" title="${pct}%"><div class="progress-fill" style="width:${pct}%"></div></div></td>
+=======
+            <td class="col-count"><strong>${s.submittedCount}</strong>/${totalAssignments}</td>
+>>>>>>> 7bd32e33ce87628f8420e6d1ddc0412955edcb58
             ${assignments.map(a => cellHtml(s.submissions[a])).join('')}
             <td class="col-missing">${missingHtml}</td>
           </tr>`;
       }).join('');
 
       el.matrixTable.innerHTML = `${head}<tbody>${rows}</tbody>`;
+<<<<<<< HEAD
       el.matrixWrap.classList.add('has-mobile-cards');
       renderMobileCards(students, totalAssignments);
     }
@@ -402,6 +467,8 @@
             <div class="mstudent-line"><strong>ยังไม่ส่ง:</strong> ${missing || '<span class="muted">—</span>'}</div>
           </div>`;
       }).join('');
+=======
+>>>>>>> 7bd32e33ce87628f8420e6d1ddc0412955edcb58
     }
 
     // ---- Per-assignment summary ----
@@ -445,6 +512,10 @@
       if (report?.folderUrl) el.driveFolderLink.href = report.folderUrl;
       el.lastSyncedText.textContent = report?.syncedAt ? `อัปเดตล่าสุด ${formatThaiTime(report.syncedAt)}` : '';
 
+<<<<<<< HEAD
+=======
+      // เติมตัวเลือกงานชิ้น
+>>>>>>> 7bd32e33ce87628f8420e6d1ddc0412955edcb58
       const current = state.assignment;
       const options = ['<option value="all">ทุกงานชิ้น</option>']
         .concat((report?.assignments || []).map(a => `<option value="${escapeHtml(a)}">${escapeHtml(a)}</option>`));
@@ -464,7 +535,10 @@
       state.isRefreshing = true;
       el.refreshBtn.disabled = true;
       el.refreshIcon.classList.add('spin');
+<<<<<<< HEAD
       el.syncProgress?.classList.remove('hidden');
+=======
+>>>>>>> 7bd32e33ce87628f8420e6d1ddc0412955edcb58
       el.errorBanner.classList.add('hidden');
       if (!state.report) {
         el.loadingState.classList.remove('hidden');
@@ -477,7 +551,11 @@
         if (!res.ok) throw new Error(data.error || 'โหลดข้อมูลไม่สำเร็จ');
         state.report = data;
         renderAll();
+<<<<<<< HEAD
         if (refresh) window.showToast(`อัปเดตแล้ว · ${data.summary?.studentCount ?? 0} คน · ${data.summary?.totalFiles ?? 0} ไฟล์`, 'success');
+=======
+        if (refresh) showToast(`อัปเดตแล้ว · ${data.summary?.studentCount ?? 0} คน · ${data.summary?.totalFiles ?? 0} ไฟล์`);
+>>>>>>> 7bd32e33ce87628f8420e6d1ddc0412955edcb58
       } catch (err) {
         el.errorMessage.textContent = err.message || String(err);
         el.errorBanner.classList.remove('hidden');
@@ -485,7 +563,10 @@
         el.loadingState.classList.add('hidden');
         el.refreshBtn.disabled = false;
         el.refreshIcon.classList.remove('spin');
+<<<<<<< HEAD
         el.syncProgress?.classList.add('hidden');
+=======
+>>>>>>> 7bd32e33ce87628f8420e6d1ddc0412955edcb58
         state.isRefreshing = false;
       }
     }
@@ -521,7 +602,11 @@
       link.click();
       link.remove();
       URL.revokeObjectURL(url);
+<<<<<<< HEAD
       window.showToast(`ดาวน์โหลด CSV ${students.length} แถวแล้ว`, 'success');
+=======
+      showToast(`ดาวน์โหลด CSV ${students.length} แถวแล้ว`);
+>>>>>>> 7bd32e33ce87628f8420e6d1ddc0412955edcb58
     }
 
     // ---- Events ----
@@ -537,3 +622,7 @@
   </script>
 </body>
 </html>
+<<<<<<< HEAD
+=======
+
+>>>>>>> 7bd32e33ce87628f8420e6d1ddc0412955edcb58

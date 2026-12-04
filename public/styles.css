@@ -1334,7 +1334,11 @@ select,
 }
 
 .unknown-list li:last-child { border-bottom: none; }
+<<<<<<< HEAD
 
+=======
+
+>>>>>>> 7bd32e33ce87628f8420e6d1ddc0412955edcb58
 
 
 /* ---- Footer ---- */
@@ -1349,7 +1353,11 @@ select,
 
 .site-footer a { color: var(--blue); }
 .site-footer a:hover { color: var(--blue-hover); }
+<<<<<<< HEAD
 
+=======
+
+>>>>>>> 7bd32e33ce87628f8420e6d1ddc0412955edcb58
 
 
 .site-footer-inner {
@@ -1371,7 +1379,11 @@ select,
   transform: scale(1.12);
   box-shadow: 0 2px 8px rgba(214, 36, 159, 0.35);
 }
+<<<<<<< HEAD
 
+=======
+
+>>>>>>> 7bd32e33ce87628f8420e6d1ddc0412955edcb58
 
 /* ---- Footer (pretty) ---- */
 .site-footer {
@@ -1444,7 +1456,11 @@ select,
   .site-footer .ig-link:hover { transform: none; }
   .ig-link:hover .ig-icon { transform: none; }
 }
+<<<<<<< HEAD
 
+=======
+
+>>>>>>> 7bd32e33ce87628f8420e6d1ddc0412955edcb58
 
 /* ---- YouTube social link ---- */
 .site-footer .social-links {
@@ -1685,6 +1701,7 @@ select:focus {
     transition-duration: 0.001ms !important;
   }
 }
+<<<<<<< HEAD
 
 
 /* ============================================================
@@ -2024,3 +2041,5 @@ select:focus {
     padding: 8px;
   }
 }
+=======
+>>>>>>> 7bd32e33ce87628f8420e6d1ddc0412955edcb58
