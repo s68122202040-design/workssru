@@ -1,6 +1,7 @@
 // ---- ระบบเช็คส่งงาน: สร้างตารางว่าแต่ละคนส่งงานชิ้นไหนบ้าง ----
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import {
   getSender,
   extractPersonName,
@@ -10,7 +11,11 @@ import {
 } from './senderService.js';
 
 export const ROOT_ASSIGNMENT = 'โฟลเดอร์หลัก';
-export const ROSTER_DIR = path.resolve('roster');
+// อ้างอิงจากตำแหน่งไฟล์ ไม่ใช่ cwd เพื่อให้รันจากที่ไหนก็เจอ roster เดียวกัน
+// บน Vercel ใช้ process.cwd() ตามคำแนะนำของแพลตฟอร์มร่วมกับ includeFiles ใน vercel.json
+const SRC_DIR = path.dirname(fileURLToPath(import.meta.url));
+const PROJECT_ROOT = process.env.VERCEL ? process.cwd() : path.resolve(SRC_DIR, '..');
+export const ROSTER_DIR = path.join(PROJECT_ROOT, 'roster');
 
 function sortThai(values) {
   return values.sort((a, b) => a.localeCompare(b, 'th'));

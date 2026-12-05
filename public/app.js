@@ -37,6 +37,7 @@ const el = {
   heroFileCount: document.getElementById('heroFileCount'),
   heroFolderCount: document.getElementById('heroFolderCount'),
   heroUpdated: document.getElementById('heroUpdated'),
+  submitWorkBtn: document.getElementById('submitWorkBtn'),
 
   searchInput: document.getElementById('searchInput'),
   folderFilter: document.getElementById('folderFilter'),
@@ -97,81 +98,9 @@ function formatThaiTime(iso) {
 }
 
 // ---- ผู้ส่ง (sender) ----
-// โฟลเดอร์ที่ชื่อเป็นงาน/หัวข้อ ไม่ใช่ชื่อนักเรียน
-const SENDER_FOLDER_STOPWORDS =
-  /(^|\s)(final|class\s*work|homework|worksheet|test|exam|present)(\s|$)|ไฟล์|คลิป|ปัญหา|หลักฐาน/i;
-// ชื่อไฟล์ทั่วไปที่ไม่ใช่ชื่อคน
-const SENDER_NAME_BLOCKLIST =
-  /^(img|image|photo|pic|screenshot|screen|scan|line|vid|video|file|doc|document|work|class|homework|hw|test|exam|signup|download)$/i;
-
-function cleanSenderName(value = '') {
-  return String(value).replace(/\s+/g, ' ').trim();
-}
-
-function hasThaiText(value = '') {
-  return /[\u0E00-\u0E7F]/.test(value);
-}
-
-function isPlausiblePersonName(value) {
-  const name = cleanSenderName(value);
-  if (name.length < 2) return false;
-  if (SENDER_NAME_BLOCKLIST.test(name)) return false;
-  return hasThaiText(name) || /^[A-Za-z][A-Za-z .'-]*$/.test(name);
-}
-
-// กรณีไฟล์วางตรงในโฟลเดอร์งาน แล้วชื่อไฟล์มีรหัส/ชื่อนักเรียน เช่น "028 ศศิพัฒน์", "กุลวัฒน์ 094"
-function senderFromFilename(name) {
-  const base = String(name || '').replace(/\.[^.]+$/, '').trim();
-  if (!base) return null;
-
-  if (/^\d{3}$/.test(base)) {
-    return { id: base, display: `รหัส ${base}` };
-  }
-
-  const patterns = [
-    { re: /^(\d{3})(?!\d)\s*(.+)$/, idGroup: 1, nameGroup: 2 },
-    { re: /^(.+?)\s*(?<!\d)(\d{3})(?!\d)$/, idGroup: 2, nameGroup: 1 },
-  ];
-
-  for (const { re, idGroup, nameGroup } of patterns) {
-    const match = base.match(re);
-    if (!match) continue;
-    const id = match[idGroup];
-    const person = cleanSenderName(match[nameGroup]);
-    if (!isPlausiblePersonName(person)) continue;
-    return { id, display: `${id} ${person}` };
-  }
-  return null;
-}
-
-// กรณีไฟล์อยู่ในโฟลเดอร์ย่อยรายคน เช่น "Class work 2 / 019 ธีรภัทร"
-function senderFromFolder(file) {
-  const section = cleanSenderName(file.section || '');
-  const parts = String(file.folderPath || '')
-    .split(' / ')
-    .map(cleanSenderName)
-    .filter(Boolean);
-
-  // ไล่จากโฟลเดอร์ในสุดขึ้นมา เผื่อมีโฟลเดอร์ย่อยของงานซ้อนอยู่ในโฟลเดอร์นักเรียน
-  for (let index = parts.length - 1; index >= 1; index--) {
-    const candidate = parts[index];
-    if (!candidate) continue;
-    if (section && candidate.toLowerCase() === section.toLowerCase()) continue;
-    if (SENDER_FOLDER_STOPWORDS.test(candidate)) continue;
-
-    const id = candidate.match(/(?<!\d)(\d{3})(?!\d)/)?.[1] || '';
-    const withoutId = candidate.replace(/^\d{3}\s*/, '').trim();
-    if (!withoutId && !id) continue;
-    if (withoutId && /^\d+$/.test(withoutId)) continue;
-
-    const display = withoutId ? candidate : `รหัส ${id}`;
-    return { id, display, index };
-  }
-  return null;
-}
-
+// ตรวจผู้ส่งจากฝั่ง server (src/senderService.js) แล้วแนบมากับไฟล์แต่ละรายการ
 function getSender(file) {
-  return senderFromFolder(file) || senderFromFilename(file.name) || { id: '', display: '' };
+  return file.sender || { id: '', display: '' };
 }
 
 function getSenderContextPath(file, sender) {
@@ -381,6 +310,7 @@ function renderFileList() {
 function renderAll() {
   el.folderNameText.textContent = state.folderName;
   el.driveFolderLink.href = state.folderUrl;
+  if (el.submitWorkBtn) el.submitWorkBtn.href = state.folderUrl;
   if (el.heroTitle) el.heroTitle.textContent = state.folderName;
   if (el.heroFileCount) el.heroFileCount.textContent = `${state.files.length} ไฟล์`;
   if (el.heroFolderCount) el.heroFolderCount.textContent = `${state.folders.length} โฟลเดอร์`;

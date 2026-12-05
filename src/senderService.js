@@ -46,7 +46,10 @@ export function senderFromFilename(name) {
     if (!match) continue;
     const id = match[idGroup];
     const person = cleanSenderName(match[nameGroup]);
-    if (!isPlausiblePersonName(person)) continue;
+    // ชื่อที่เหลืออาจเป็นคำทั่วไป เช่น "HW 019" — ยังใช้รหัสที่ชัดเจนได้
+    if (!isPlausiblePersonName(person)) {
+      return { id, display: `รหัส ${id}` };
+    }
     return { id, display: `${id} ${person}` };
   }
   return null;
@@ -92,7 +95,10 @@ export function extractPersonName(sender) {
   name = name.replace(/^รหัส\s+/, '').trim();
   const id = cleanSenderName(sender?.id || '');
   if (id) {
-    name = name.replace(new RegExp(`^${escapeRegExp(id)}\\s*`, 'i'), '').trim();
+    const re = escapeRegExp(id);
+    // รหัสอาจอยู่หน้าชื่อ ("019 ธีรภัทร") หรือท้ายชื่อ ("กุลวัฒน์ 094")
+    name = name.replace(new RegExp(`^${re}(?!\\d)\\s*`, 'i'), '').trim();
+    name = name.replace(new RegExp(`\\s*(?<!\\d)${re}$`, 'i'), '').trim();
   }
   return name;
 }

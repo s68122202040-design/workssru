@@ -1,15 +1,27 @@
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { getSender } from './senderService.js';
 
 export const DEFAULT_FOLDER_ID = process.env.DRIVE_FOLDER_ID || '1kZXnEXIgI4vCAfKT8RimgxiHAu4BZN_9';
 const IS_VERCEL = Boolean(process.env.VERCEL);
-const DATA_DIR = IS_VERCEL ? path.join(os.tmpdir(), 'student-work-grader') : path.resolve('data');
+const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const DATA_DIR = IS_VERCEL ? path.join(os.tmpdir(), 'student-work-grader') : path.join(ROOT_DIR, 'data');
 const CACHE_FILE = path.join(DATA_DIR, 'drive-cache.json');
 const CONCURRENCY = 16;
 
 let memoryCache = null;
 let inflightSync = null;
+
+// แนบผู้ส่งให้ทุกไฟล์ที่จุดเดียว เพื่อให้หน้าเว็บกับหน้าเช็คส่งงานใช้ผลตรงกัน
+function decorateWithSenders(data) {
+  if (!data || !Array.isArray(data.files)) return data;
+  return {
+    ...data,
+    files: data.files.map((file) => (file.sender ? file : { ...file, sender: getSender(file) })),
+  };
+}
 
 function decodeHtmlEntities(str = '') {
   return str
@@ -222,7 +234,14 @@ async function scanViaApiKey(rootFolderId, apiKey) {
   async function worker() {
     while (cursor < queue.length) {
       const task = queue[cursor++];
-      const children = await listChildren(task.folderId);
+      let children;
+      try {
+        children = await listChildren(task.folderId);
+      } catch (err) {
+        // โฟลเดอร์ย่อยตัวเดียวพังไม่ควรทำให้ทั้งรอบสแกนล้ม
+        console.warn(`Failed scanning subfolder ${task.folderId}:`, err.message);
+        continue;
+      }
       for (const item of children) {
         if (item.mimeType === 'application/vnd.google-apps.folder') {
           if (!visited.has(item.id)) {
@@ -389,22 +408,29 @@ async function writeDiskCache(payload) {
 export async function getDriveFiles({ folderId = DEFAULT_FOLDER_ID, forceRefresh = false } = {}) {
   if (!forceRefresh) {
     if (memoryCache && memoryCache.folderId === folderId) {
-      return { ...memoryCache, fromCache: true };
+      return decorateWithSenders({ ...memoryCache, fromCache: true });
     }
     const diskCache = await readDiskCache(folderId);
     if (diskCache) {
       memoryCache = diskCache;
-      return { ...diskCache, fromCache: true };
+      return decorateWithSenders({ ...diskCache, fromCache: true });
     }
   }
 
   if (inflightSync) {
     const result = await inflightSync;
-    return { ...result, fromCache: false };
+    return decorateWithSenders({ ...result, fromCache: false });
   }
 
   const apiKey = (process.env.GOOGLE_API_KEY || '').trim();
-  const scanner = apiKey ? () => scanViaApiKey(folderId, apiKey) : () => scanViaEmbeddedView(folderId);
+  const scanner = apiKey
+    ? () =>
+        scanViaApiKey(folderId, apiKey).catch((err) => {
+          // คีย์ผิด/โควตาหมด ไม่ควรทำให้ทั้งหน้าเว็บล่ม — ลองวิธีอ่านแบบสาธารณะแทน
+          console.warn('Drive API scan failed, falling back to embedded view:', err.message);
+          return scanViaEmbeddedView(folderId);
+        })
+    : () => scanViaEmbeddedView(folderId);
 
   inflightSync = scanner()
     .then(async (data) => {
@@ -417,5 +443,5 @@ export async function getDriveFiles({ folderId = DEFAULT_FOLDER_ID, forceRefresh
     });
 
   const data = await inflightSync;
-  return { ...data, fromCache: false };
+  return decorateWithSenders({ ...data, fromCache: false });
 }

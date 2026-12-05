@@ -42,11 +42,11 @@
           <div class="brand-meta">
             <span id="driveFolderBadge" class="folder-pill">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2 2V5a2 2 0 0 1 2 2h5l2 3h9a2 2 0 0 1 2 2z" />
+                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
               </svg>
               <span id="folderNameText">กำลังเชื่อมต่อ Google Drive...</span>
             </span>
-            <a id="driveFolderLink" href="#" target="_blank" rel="noopener noreferrer" class="drive-link">เปิดโฟลเดอร์ Drive ↗</a>
+            <a id="driveFolderLink" href="https://drive.google.com/drive/folders/1kZXnEXIgI4vCAfKT8RimgxiHAu4BZN_9" target="_blank" rel="noopener noreferrer" class="drive-link">เปิดโฟลเดอร์ Drive ↗</a>
           </div>
         </div>
       </div>
@@ -94,6 +94,22 @@
         <span class="hero-eyebrow">ภาพรวมการส่งงาน</span>
         <h2 class="hero-title" id="heroTitle">กำลังเชื่อมต่อ Google Drive...</h2>
         <p class="hero-sub" id="heroSub">สรุปว่าแต่ละคนส่งงานชิ้นไหนบ้าง</p>
+        <div class="hero-actions">
+          <a
+            id="submitWorkBtn"
+            class="btn btn-submit"
+            href="https://drive.google.com/drive/folders/1kZXnEXIgI4vCAfKT8RimgxiHAu4BZN_9"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="17 8 12 3 7 8" />
+              <line x1="12" y1="3" x2="12" y2="15" />
+            </svg>
+            <span>ส่งงานใน Google Drive</span>
+          </a>
+        </div>
       </div>
       <div class="hero-progress">
         <div class="ring-wrap">
@@ -209,6 +225,7 @@
     const el = {
       folderNameText: document.getElementById('folderNameText'),
       driveFolderLink: document.getElementById('driveFolderLink'),
+      submitWorkBtn: document.getElementById('submitWorkBtn'),
       lastSyncedText: document.getElementById('lastSyncedText'),
       refreshBtn: document.getElementById('refreshBtn'),
       refreshIcon: document.getElementById('refreshIcon'),
@@ -512,7 +529,10 @@
     function renderAll() {
       const report = state.report;
       el.folderNameText.textContent = report?.folderName || 'Google Drive';
-      if (report?.folderUrl) el.driveFolderLink.href = report.folderUrl;
+      if (report?.folderUrl) {
+        el.driveFolderLink.href = report.folderUrl;
+        if (el.submitWorkBtn) el.submitWorkBtn.href = report.folderUrl;
+      }
       el.lastSyncedText.textContent = report?.syncedAt ? `อัปเดตล่าสุด ${formatThaiTime(report.syncedAt)}` : '';
 
       // เติมตัวเลือกงานชิ้น
@@ -583,7 +603,9 @@
 
     // ---- CSV export ----
     function csvEscape(value) {
-      const s = String(value ?? '');
+      let s = String(value ?? '');
+      // กัน Excel ตีความเซลล์เป็นสูตร (CSV formula injection)
+      if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
       return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
     }
 
